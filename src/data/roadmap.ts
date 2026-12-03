@@ -51,7 +51,7 @@ export const roadmapPhases: RoadmapPhase[] = [
     summary: "Company-wise preparation, mock interviews, revision and fixing weak topics.",
     goal: "Know your target company's pattern, do 2 mock interviews a week, and fully revise all starred problems.",
     weeks: [
-      { label: "Week 9 (Day 61-67)", dsa: "Graphs: Flood Fill, Number of Islands, Rotting Oranges.", aptitude: "Company-wise sets (TCS NQT, Infosys, Wipro, Accenture, Capgemini).", coreCS: "Top OS + CN viva questions.", other: "Mock interviews #1 and #2 (with a friend or senior)." },
+      { label: "Week 9 (Day 61-67)", dsa: "Graphs: Flood Fill, Number of Islands, Rotting Oranges.", aptitude: "Company-wise sets (TCS NQT, Infosys, Wipro, Accenture, Capgemini, Cognizant).", coreCS: "Top OS + CN viva questions.", other: "Mock interviews #1 and #2 (with a friend or senior)." },
       { label: "Week 10 (Day 68-74)", dsa: "Basic DP: Climbing Stairs, House Robber, Coin Change.", aptitude: "Weak topics only, from your mock mistakes list.", coreCS: "Write DBMS SQL queries by hand.", other: "Record and improve HR answers." },
       { label: "Week 11 (Day 75-81)", dsa: "Mixed medium problems, timed (35 min each).", aptitude: "One full mock every other day.", coreCS: "Revise 1-page notes for all 4 subjects.", other: "Mock interviews #3 and #4." },
       { label: "Week 12-13 (Day 82-90)", dsa: "Revise only starred problems. Don't open new patterns.", aptitude: "Light practice to keep your speed.", coreCS: "Quick revision.", other: "Before each test, read only that company's page. Keep documents ready." },

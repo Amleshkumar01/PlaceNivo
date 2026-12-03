@@ -1,5 +1,6 @@
 import { absoluteUrl, buildMetadata } from "@/lib/seo";
 import { site } from "@/data/site";
+import { companies } from "@/data/companies";
 import { JsonLd } from "@/components/JsonLd";
 import { Icon, type IconName } from "@/components/Icon";
 import { NextStep, PageHero, SectionHeading } from "@/components/ui";
@@ -58,8 +59,8 @@ export default function AboutPage() {
             <SectionHeading id="solution" title="What PlaceNivo does" />
             <p className="prose-body mt-4">
               Every campus placement repeats 4 things: an aptitude test, a coding round, resume shortlisting and interviews.
-              PlaceNivo covers these 4 in a clear order, along with a 90-day roadmap and round-by-round guides for 6
-              companies.
+              PlaceNivo covers these 4 in a clear order, along with a 90-day roadmap and round-by-round guides for{" "}
+              {companies.length} companies.
             </p>
           </div>
         </div>

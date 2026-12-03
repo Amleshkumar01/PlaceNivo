@@ -95,7 +95,7 @@ export default async function DsaSolutionPage({ params }: PageProps<"/dsa/[id]">
           <p className="mt-6 flex flex-wrap items-center gap-2 text-sm font-semibold text-brand-600">
             {problem.pattern} <DifficultyBadge level={problem.difficulty} />
           </p>
-          <h1 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-brand-900 sm:text-5xl">{problem.name}: Solution and Approach</h1>
+          <h1 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-brand-900 sm:text-5xl">{`${problem.name}: Solution and Approach`}</h1>
           <p className="lead mt-4 max-w-3xl">{solution.statement}</p>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">
             {problem.url && (

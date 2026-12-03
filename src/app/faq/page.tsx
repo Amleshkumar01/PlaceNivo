@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { faqs } from "@/data/faq";
 import { FaqList } from "@/components/FaqList";
@@ -28,8 +29,16 @@ export default function FaqPage() {
       <PageHero
         eyebrow="FAQ"
         title="Placement Preparation FAQ"
-        intro="Real questions from students, with straight and honest answers. If your question isn't here, ask us on the Contact page."
-      />
+        intro="Real questions from students, with straight and honest answers."
+      >
+        <p className="mt-3 text-base text-slate-600">
+          Question not here?{" "}
+          <Link href="/contact" className="link">
+            Ask us on the Contact page
+          </Link>
+          .
+        </p>
+      </PageHero>
       <section className="section" aria-label="Frequently asked questions">
         <div className="container-page max-w-3xl">
           <FaqList items={faqs} headingLevel="h2" />

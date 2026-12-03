@@ -54,7 +54,7 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
               <CompanyLogo slug={company.slug} name={company.tag} color={company.color} size="lg" />
               <div>
                 <p className="text-sm font-semibold text-brand-600">{company.type} · Company-wise prep</p>
-                <h1 className="mt-1 text-3xl font-bold tracking-tight text-brand-900 sm:text-5xl">{company.name} Placement Preparation</h1>
+                <h1 className="mt-1 text-3xl font-bold tracking-tight text-brand-900 sm:text-5xl">{`${company.name} Placement Preparation`}</h1>
               </div>
             </div>
             <a href={company.careersUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary shrink-0 self-start lg:self-auto">

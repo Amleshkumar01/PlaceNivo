@@ -137,9 +137,9 @@ export default function HomePage() {
             <h1>
               <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 sm:text-sm">
                 Placement Preparation for BTech CSE Students
-              </span>
+              </span>{" "}
               <span className="mt-2 block text-[2.5rem] font-extrabold leading-[1.05] tracking-tight text-brand-900 sm:text-6xl lg:text-[clamp(2.75rem,min(4.6vw,8.2svh),5rem)]">
-                Your Placement Journey{" "}
+                {"Your Placement Journey "}
                 <span className="bg-gradient-to-r from-brand-600 to-accent-600 bg-clip-text text-transparent">Starts Here</span>
               </span>
             </h1>
