@@ -95,3 +95,12 @@ copy. If you replace the photo, regenerate the cutout:
 powershell -ExecutionPolicy Bypass -File scripts/make-cutout.ps1
 ```
 vivek kumar
+
+## Login and practice streak (Supabase)
+
+1. Copy `.env.example` to `.env.local` and fill in the Project URL and Publishable key.
+2. Run `supabase/migrations/0001_auth_streaks.sql` once in Supabase → SQL Editor.
+3. Supabase → Authentication → URL Configuration: set Site URL to `https://placenivo.in` and add
+   `http://localhost:3000/**` and `https://placenivo.in/**` to Redirect URLs.
+4. Optional: enable Google and GitHub under Authentication → Sign In / Providers.
+5. Add the same two env vars in Vercel → Project → Settings → Environment Variables.

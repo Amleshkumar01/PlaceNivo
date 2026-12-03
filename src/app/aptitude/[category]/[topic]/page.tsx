@@ -75,7 +75,7 @@ export default async function AptitudeTopicPage(props: Props) {
           ]} />
           <div className="mt-5 grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-6">
             <div className="min-w-0">
-              <AptitudePractice key={path} questions={topic.questions} />
+              <AptitudePractice key={path} questions={topic.questions} activityId={path} />
             </div>
             <aside className="grid min-w-0 grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-1" aria-label="Topic revision and navigation">
               <div className="card-soft min-w-0 p-4 sm:p-5">

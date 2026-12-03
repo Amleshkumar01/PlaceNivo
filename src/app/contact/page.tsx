@@ -23,7 +23,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Contact PlaceNivo"
-        intro="Found a mistake, have a question or a suggestion? Email us. We don't store personal data and never send messages without your permission."
+        intro="Found a mistake, have a question or a suggestion? Email us. We never sell your data and never send messages without your permission."
       />
       <section className="section" aria-labelledby="email">
         <div className="container-page grid gap-8 lg:grid-cols-[1fr_1.2fr]">

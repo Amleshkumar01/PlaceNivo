@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
+import { useAuth, type LogResult } from "./auth/AuthProvider";
+import { StreakNote } from "./auth/StreakNote";
 
 export type MockQuestion = { id: string; q: string; kind: "HR" | "Technical"; subject: string; hint: string };
 type SetId = "hr" | "technical" | "mixed";
@@ -40,6 +42,8 @@ export function MockSession({ questions }: { questions: MockQuestion[] }) {
   const [left, setLeft] = useState(0);
   const [results, setResults] = useState<{ q: MockQuestion; rating: Rating; used: number }[]>([]);
   const topRef = useRef<HTMLDivElement>(null);
+  const { logActivity } = useAuth();
+  const [saved, setSaved] = useState<LogResult | null>(null);
 
   const config = sets.find((s) => s.id === setId)!;
   const current = queue?.[index];
@@ -77,7 +81,13 @@ export function MockSession({ questions }: { questions: MockQuestion[] }) {
   };
 
   const rate = (rating: Rating) => {
-    if (!current) return;
+    if (!current || !queue) return;
+    const all = [...results, { q: current, rating, used: config.seconds - left }];
+    if (index === queue.length - 1) {
+      const confident = all.filter((r) => r.rating === "good").length;
+      setSaved(null);
+      logActivity("interview", setId, (confident / all.length) * 100).then(setSaved);
+    }
     setResults((r) => [...r, { q: current, rating, used: config.seconds - left }]);
     setIndex((i) => i + 1);
     setPhase("answer");
@@ -133,10 +143,13 @@ export function MockSession({ questions }: { questions: MockQuestion[] }) {
           <button type="button" onClick={start} className="btn btn-primary mt-6 w-full sm:w-auto" data-testid="mock-start">
             Start mock interview <Icon name="arrow" className="h-4 w-4" />
           </button>
-          <p className="mt-3 text-xs text-slate-500">Runs in your browser. Nothing is recorded or saved.</p>
+          <p className="mt-3 text-xs text-slate-500">Runs in your browser. Nothing is recorded. If you are logged in, only the finished session and your score count towards your streak.</p>
         </div>
       ) : done ? (
-        <Summary results={results} onRetry={(list) => begin(list)} onNew={quit} />
+        <>
+          <Summary results={results} onRetry={(list) => begin(list)} onNew={quit} />
+          <StreakNote result={saved} />
+        </>
       ) : (
         current && (
           <div className="card" data-testid="mock-question">

@@ -8,8 +8,22 @@ import { difficulties, dsaPatterns, type Difficulty, type DsaPattern, type DsaPr
 import { companyTags, type CompanyTag } from "@/data/companies";
 import { DifficultyBadge } from "./ui";
 import { Icon } from "./Icon";
+import { useDsaProgress } from "./auth/useDsaProgress";
 
 const ALL = "all";
+
+/** Checkbox to mark a problem solved. Signed-out users are sent to log in. */
+function SolvedToggle({ name, checked, onToggle }: { name: string; checked: boolean; onToggle: () => void }) {
+  return (
+    <input
+      type="checkbox"
+      checked={checked}
+      onChange={onToggle}
+      aria-label={`Mark ${name} as solved`}
+      className="h-5 w-5 cursor-pointer rounded accent-emerald-600"
+    />
+  );
+}
 
 type Filters = {
   q: string;
@@ -102,6 +116,7 @@ function DsaSheetView({
 
   const hasFilters =
     filters.q !== "" || filters.pattern !== ALL || filters.difficulty !== ALL || filters.company !== ALL;
+  const progress = useDsaProgress();
 
   return (
     <div>
@@ -157,6 +172,17 @@ function DsaSheetView({
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-slate-600" aria-live="polite">
           Showing <strong className="text-brand-900">{results.length}</strong> of {problems.length} problems
+          {progress.signedIn && progress.ready && (
+            <>
+              {" · "}Solved <strong className="text-emerald-700">{problems.filter((p) => progress.solved.has(p.id)).length}</strong> / {problems.length}
+            </>
+          )}
+          {progress.signedOut && (
+            <>
+              {" · "}
+              <Link href="/signup" className="font-medium text-brand-600 hover:underline">Sign up</Link> to tick solved problems and build a streak
+            </>
+          )}
         </p>
         {hasFilters && (
           <button type="button" className="tap text-sm font-medium text-brand-600 hover:underline" onClick={() => update(emptyFilters)}>
@@ -183,7 +209,10 @@ function DsaSheetView({
           {results.map((p, i) => (
             <li key={p.id} className="card p-4">
               <div className="flex items-start justify-between gap-3">
-                <span className="text-xs font-semibold text-slate-400">#{i + 1} · {p.pattern}</span>
+                <span className="flex items-center gap-2 text-xs font-semibold text-slate-400">
+                  <SolvedToggle name={p.name} checked={progress.solved.has(p.id)} onToggle={() => progress.toggle(p.id)} />
+                  #{i + 1} · {p.pattern}
+                </span>
                 <DifficultyBadge level={p.difficulty} />
               </div>
               {p.url ? (
@@ -216,6 +245,7 @@ function DsaSheetView({
             <caption className="sr-only">DSA practice problems with pattern, difficulty and company tags</caption>
             <thead>
               <tr>
+                <th scope="col">Done</th>
                 <th scope="col">#</th>
                 <th scope="col">Problem</th>
                 <th scope="col">Pattern</th>
@@ -225,7 +255,10 @@ function DsaSheetView({
             </thead>
             <tbody>
               {results.map((p, i) => (
-                <tr key={p.id}>
+                <tr key={p.id} className={progress.solved.has(p.id) ? "bg-emerald-50/50" : undefined}>
+                  <td>
+                    <SolvedToggle name={p.name} checked={progress.solved.has(p.id)} onToggle={() => progress.toggle(p.id)} />
+                  </td>
                   <td className="text-slate-400">{i + 1}</td>
                   <td>
                     {p.url ? (

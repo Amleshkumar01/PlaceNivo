@@ -88,7 +88,7 @@ export default function AboutPage() {
             {[
               "PlaceNivo (placenivo.in) is a free study website. It is not a recruitment agency or job consultancy, and it never charges students any fee.",
               "PlaceNivo does not guarantee any placement, job or salary. Selection depends on your effort and the company's process.",
-              "There is no login, account or payment. The resume checklist and calculator run in your browser.",
+              "There is no payment, and every tool works without an account. A free, optional account only saves your solved problems and practice streak.",
               "Company names are trademarks of their owners. PlaceNivo is not affiliated with any company.",
               "Company patterns can change every season. The official notification is always final.",
             ].map((t) => (

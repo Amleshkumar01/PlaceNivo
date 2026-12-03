@@ -4,9 +4,9 @@ import { site } from "@/data/site";
 import { PageHero } from "@/components/ui";
 
 export const metadata = buildMetadata({
-  title: "Privacy Policy: No Sign-up, No Data Collected | PlaceNivo",
+  title: "Privacy Policy: Optional Account, Minimal Data | PlaceNivo",
   description:
-    "PlaceNivo privacy policy: no sign-up and no personal data collected. Your resume and ATS checks stay in your browser, and you can clear them at any time.",
+    "PlaceNivo privacy policy: every tool works without an account. An optional free account stores only your email, name and practice progress. Resume and ATS checks stay in your browser.",
   path: "/privacy",
 });
 
@@ -16,8 +16,17 @@ const sections: { title: string; body: string[] }[] = [
   {
     title: "The short version",
     body: [
-      "PlaceNivo has no accounts, no sign-up and no login. We do not ask for your name, email or phone number to use any tool.",
-      "We do not sell, rent or share personal data, because we do not collect it.",
+      "Every tool on PlaceNivo works without an account. Signing up is optional.",
+      "If you create an account, we store only what is needed to run it: your email, your name, and your practice progress. We do not sell, rent or share this data.",
+    ],
+  },
+  {
+    title: "Optional account and practice streak",
+    body: [
+      "Accounts are handled by Supabase (our authentication and database provider). If you sign in with Google or GitHub, we receive your name, email and profile picture from that service, never your password.",
+      "When you are logged in, we save which DSA problems you marked as solved, and the date and score when you finish an aptitude set or a mock interview. This powers your streak and activity calendar. Your answers themselves are not saved.",
+      "Login uses essential cookies to keep you signed in. They are not used for advertising or tracking.",
+      `To delete your account and all its data, email ${site.email} from the address you signed up with.`,
     ],
   },
   {
@@ -31,7 +40,7 @@ const sections: { title: string; body: string[] }[] = [
   {
     title: "Practice tools",
     body: [
-      "Aptitude practice, the DSA sheet filters, the mock interview timer and the study plan calculator all run in your browser. Answers, ratings and filters are not sent to us.",
+      "Aptitude practice, the DSA sheet filters, the mock interview timer and the study plan calculator all run in your browser. Answers, ratings and filters are not sent to us. If you are logged in, only the progress described above is saved.",
     ],
   },
   {

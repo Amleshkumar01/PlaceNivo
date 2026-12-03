@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { mainNav } from "@/data/site";
 import { Logo } from "./Logo";
 import { Icon } from "./Icon";
+import { HeaderAccount, MobileAccountLinks } from "./auth/HeaderAccount";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -71,9 +72,7 @@ export function Header() {
           <Link href="/#search" className="hidden h-10 w-10 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 sm:inline-flex" aria-label="Search">
             <Icon name="search" />
           </Link>
-          <Link href="/roadmap" className="btn btn-primary hidden min-h-10 py-2 text-sm sm:inline-flex">
-            Start Preparing
-          </Link>
+          <HeaderAccount />
           <button
             ref={toggleRef}
             type="button"
@@ -111,6 +110,7 @@ export function Header() {
             <Link href="/about" onClick={close} className="btn btn-secondary">About</Link>
             <Link href="/contact" onClick={close} className="btn btn-secondary">Contact</Link>
           </li>
+          <MobileAccountLinks onNavigate={close} />
           <li className="sm:col-span-2">
             <Link href="/roadmap" onClick={close} className="btn btn-primary w-full">Start Preparing</Link>
           </li>

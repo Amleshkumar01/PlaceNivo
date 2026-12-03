@@ -81,7 +81,7 @@ const promises = [
   "No placement, job or salary guarantees. Ever.",
   "No fake testimonials, student names or offer screenshots.",
   "Package figures are approximate ranges, clearly labelled.",
-  "Free to use. No sign-up, no data collected.",
+  "Free to use. Every tool works without sign-up; a free account only saves your streak.",
 ];
 
 const resources: { href: string; tag: string; title: string; text: string; icon: IconName; from: string; to: string }[] = [

@@ -70,7 +70,7 @@ export const faqs: FaqItem[] = [
     id: "signup",
     question: "Do I need to sign up or pay to use this site?",
     answer:
-      "No. There is no login, account or payment on PlaceNivo. The resume checklist and Study Plan Calculator run in your browser. No data is saved or sent anywhere.",
+      "No. Every tool works without an account and there is no payment. A free account is optional: it saves the DSA problems you mark as solved and your daily practice streak. The resume builder and Study Plan Calculator still run only in your browser.",
   },
   {
     id: "package-accuracy",

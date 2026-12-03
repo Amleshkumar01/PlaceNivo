@@ -4,8 +4,12 @@ import { useRef, useState } from "react";
 import type { PracticeQuestion } from "@/data/aptitudePractice";
 import { Icon } from "@/components/Icon";
 import { QuestionContext } from "./QuestionContext";
+import { useAuth, type LogResult } from "@/components/auth/AuthProvider";
+import { StreakNote } from "@/components/auth/StreakNote";
 
-export function AptitudePractice({ questions }: { questions: PracticeQuestion[] }) {
+export function AptitudePractice({ questions, activityId }: { questions: PracticeQuestion[]; activityId: string }) {
+  const { logActivity } = useAuth();
+  const [saved, setSaved] = useState<LogResult | null>(null);
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [finished, setFinished] = useState(false);
@@ -39,6 +43,7 @@ export function AptitudePractice({ questions }: { questions: PracticeQuestion[] 
         <h2 ref={headingRef} tabIndex={-1} className="h2 mt-4 focus:outline-none">Practice complete!</h2>
         <p className="mt-3 text-lg font-semibold text-brand-900">You got {correct} of {questions.length} correct.</p>
         <p className="mt-2 text-sm text-slate-600">Review your attempted answers, then try again to practise the method.</p>
+        <StreakNote result={saved} />
         <ul className="mt-6 space-y-3" aria-label="Your results">
           {questions.map((q, index) => {
             const isCorrect = answers[q.id] === q.correctIndex;
@@ -96,7 +101,14 @@ export function AptitudePractice({ questions }: { questions: PracticeQuestion[] 
       )}
       <div className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5 sm:flex sm:items-center sm:justify-between">
         <button type="button" disabled={current === 0} onClick={() => moveTo(current - 1)} className="btn btn-secondary min-h-12 min-w-0 px-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 sm:px-5 sm:text-base">Previous</button>
-        <button type="button" disabled={!answered} onClick={() => { if (current === questions.length - 1) { setFinished(true); focusHeading(); } else moveTo(current + 1); }} className="btn btn-primary min-h-12 min-w-0 px-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 sm:px-5 sm:text-base">
+        <button type="button" disabled={!answered} onClick={() => {
+          if (current === questions.length - 1) {
+            setFinished(true);
+            focusHeading();
+            setSaved(null);
+            logActivity("aptitude", activityId, (correct / questions.length) * 100).then(setSaved);
+          } else moveTo(current + 1);
+        }} className="btn btn-primary min-h-12 min-w-0 px-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 sm:px-5 sm:text-base">
           {current === questions.length - 1 ? "See results" : "Next question"} <Icon name="arrow" className="hidden h-4 w-4 shrink-0 sm:block" />
         </button>
       </div>
