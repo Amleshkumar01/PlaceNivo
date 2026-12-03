@@ -4,10 +4,14 @@ import type { Metadata } from "next";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { companies, getCompany, packageNote } from "@/data/companies";
 import { dsaProblems } from "@/data/dsa";
+import { solvedIds } from "@/data/dsaSolutions";
+import { judgeIdSet } from "@/data/judgeIds";
 import { JsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { Breadcrumbs, DifficultyBadge, NextStep, Note, SectionHeading, StepNumber } from "@/components/ui";
 import { CompanyLogo } from "@/components/CompanyLogo";
+
+const hasDsaPage = (id: string) => judgeIdSet.has(id) || solvedIds.has(id);
 
 export function generateStaticParams() {
   return companies.map((c) => ({ slug: c.slug }));
@@ -216,12 +220,11 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
                   {tagged.map((p) => (
                     <tr key={p.id}>
                       <td>
-                        {p.url ? (
-                          <a href={p.url} target="_blank" rel="noopener noreferrer" className="tap font-semibold text-brand-900 hover:text-brand-600">
+                        {hasDsaPage(p.id) ? (
+                          <Link href={`/dsa/${p.id}`} className="tap font-semibold text-brand-900 hover:text-brand-600">
                             {p.name}
-                            <Icon name="external" className="h-3.5 w-3.5 text-slate-400" />
-                            <span className="sr-only"> (opens in new tab)</span>
-                          </a>
+                            <Icon name="arrow" className="h-3.5 w-3.5 text-slate-400" />
+                          </Link>
                         ) : (
                           <span className="font-semibold text-brand-900">{p.name}</span>
                         )}

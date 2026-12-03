@@ -53,7 +53,7 @@ const sections: { title: string; body: string[] }[] = [
   {
     title: "Links to other websites",
     body: [
-      "We link to official company career pages, LeetCode and other sites. Their privacy policies apply once you leave PlaceNivo.",
+      "We link to official company career pages and other sites. Their privacy policies apply once you leave PlaceNivo.",
     ],
   },
   {

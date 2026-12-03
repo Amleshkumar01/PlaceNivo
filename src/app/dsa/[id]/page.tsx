@@ -8,18 +8,22 @@ import { JsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { Breadcrumbs, DifficultyBadge, NextStep } from "@/components/ui";
 import { CodeTabs } from "@/components/CodeTabs";
-import { getJudgeProblem } from "@/data/dsaJudge";
+import { getJudgeProblem, judgeProblems } from "@/data/dsaJudge";
 import { CodeRunner } from "@/components/judge/CodeRunner";
 
 export function generateStaticParams() {
-  return Object.keys(dsaSolutions).map((id) => ({ id }));
+  const ids = new Set([...Object.keys(dsaSolutions), ...judgeProblems.map((p) => p.id)]);
+  return [...ids].map((id) => ({ id }));
 }
 
 function load(id: string) {
   const problem = dsaProblems.find((p) => p.id === id);
-  const solution = dsaSolutions[id];
-  if (!problem || !solution) return null;
-  return { problem, solution };
+  if (!problem) return null;
+  const solution = dsaSolutions[id] ?? null;
+  const judge = getJudgeProblem(id) ?? null;
+  // A page needs either a written solution or an interactive judge (or both).
+  if (!solution && !judge) return null;
+  return { problem, solution, judge };
 }
 
 function seoTitle(name: string) {
@@ -57,9 +61,9 @@ export default async function DsaSolutionPage({ params }: PageProps<"/dsa/[id]">
   const { id } = await params;
   const data = load(id);
   if (!data) notFound();
-  const { problem, solution } = data;
-  const judge = getJudgeProblem(id);
+  const { problem, solution, judge } = data;
   const path = `/dsa/${id}`;
+  const intro = solution?.statement ?? judge?.prompt ?? problem.why;
   const samePattern = dsaProblems.filter((p) => p.pattern === problem.pattern && p.id !== problem.id);
   const otherSolved = dsaProblems.filter((p) => p.id !== problem.id && dsaSolutions[p.id]);
 
@@ -77,7 +81,7 @@ export default async function DsaSolutionPage({ params }: PageProps<"/dsa/[id]">
           "@context": "https://schema.org",
           "@type": "LearningResource",
           name: `${problem.name} solution`,
-          description: solution.idea,
+          description: intro,
           url: absoluteUrl(path),
           learningResourceType: "Worked solution",
           inLanguage: "en-IN",
@@ -99,20 +103,14 @@ export default async function DsaSolutionPage({ params }: PageProps<"/dsa/[id]">
             {problem.pattern} <DifficultyBadge level={problem.difficulty} />
           </p>
           <h1 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-brand-900 sm:text-5xl">{`${problem.name}: Solution and Approach`}</h1>
-          <p className="lead mt-4 max-w-3xl">{solution.statement}</p>
+          <p className="lead mt-4 max-w-3xl">{intro}</p>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">
             {judge && (
               <a href="#solve" className="btn btn-primary">
                 Solve it here <Icon name="code" className="h-4 w-4" />
               </a>
             )}
-            {problem.url && (
-              <a href={problem.url} target="_blank" rel="noopener noreferrer" className={judge ? "btn btn-secondary" : "btn btn-primary"}>
-                Try it on LeetCode <Icon name="external" className="h-4 w-4" />
-                <span className="sr-only"> (opens in new tab)</span>
-              </a>
-            )}
-            <Link href={`/dsa?pattern=${encodeURIComponent(problem.pattern)}#sheet`} className="btn btn-secondary">
+            <Link href={`/dsa?pattern=${encodeURIComponent(problem.pattern)}#sheet`} className={judge ? "btn btn-secondary" : "btn btn-primary"}>
               More {problem.pattern} problems
             </Link>
           </div>
@@ -144,6 +142,8 @@ export default async function DsaSolutionPage({ params }: PageProps<"/dsa/[id]">
                 </div>
               </div>
             )}
+            {solution && (
+            <>
             <div className="card">
               <h2 className="h3">Example</h2>
               <dl className="mt-3 grid gap-2 font-mono text-sm">
@@ -203,6 +203,18 @@ export default async function DsaSolutionPage({ params }: PageProps<"/dsa/[id]">
                 <strong>Interview follow-up: </strong>
                 {solution.followUp}
               </p>
+            )}
+            </>
+            )}
+            {!solution && judge && (
+              <div className="card">
+                <h2 className="h3">Learn the approach</h2>
+                <p className="mt-2 text-sm text-slate-700">
+                  This problem belongs to the <strong>{problem.pattern}</strong> pattern: {problem.why} Read the{" "}
+                  <Link href={`/dsa?pattern=${encodeURIComponent(problem.pattern)}#sheet`} className="link">pattern idea</Link>, then
+                  solve it above. A full written walkthrough for this one is coming soon.
+                </p>
+              </div>
             )}
           </div>
 

@@ -2,8 +2,10 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { companies } from "@/data/companies";
 import { solvedIds } from "@/data/dsaSolutions";
+import { judgeIds } from "@/data/judgeIds";
 
 const knownCompanies = new Set(companies.map((c) => c.slug));
+const knownDsa = new Set<string>([...solvedIds, ...judgeIds]);
 
 /**
  * Unknown company slugs and unknown DSA solution ids must return a real HTTP 404
@@ -14,7 +16,7 @@ function unknownSlug(path: string): boolean {
   if (parts.length !== 3 || (parts[1] !== "companies" && parts[1] !== "dsa")) return false;
   const id = parts[2].toLowerCase();
   if (!id) return false;
-  return !(parts[1] === "companies" ? knownCompanies : solvedIds).has(id);
+  return !(parts[1] === "companies" ? knownCompanies : knownDsa).has(id);
 }
 
 const PROTECTED = ["/dashboard"];

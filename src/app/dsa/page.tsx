@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { solvedIds } from "@/data/dsaSolutions";
+import { judgeIdSet } from "@/data/judgeIds";
 import { buildMetadata, absoluteUrl } from "@/lib/seo";
 import { dsaPatterns, dsaProblems, nivoMethod } from "@/data/dsa";
 import { DsaSheet } from "@/components/DsaSheet";
@@ -34,7 +35,7 @@ export default function DsaPage() {
             "@type": "ListItem",
             position: i + 1,
             name: `${p.name} (${p.pattern}, ${p.difficulty})`,
-            ...(p.url ? { url: p.url } : {}),
+            ...(judgeIdSet.has(p.id) || solvedIds.has(p.id) ? { url: absoluteUrl(`/dsa/${p.id}`) } : {}),
           })),
         }}
       />
@@ -50,7 +51,7 @@ export default function DsaPage() {
           <SectionHeading
             id="sheet"
             title="Problem sheet: search and filter"
-            intro={`Type a problem name, or choose a pattern, difficulty and company. Clicking a problem opens it on LeetCode in a new tab. ${solvedIds.size} problems also have a full solution on PlaceNivo: look for "Read the solution".`}
+            intro={`Type a problem name, or choose a pattern, difficulty and company. ${judgeIdSet.size} problems open an in-browser code editor: write your solution, run the examples and submit to mark it solved. Look for "Solve it here".`}
           />
           <div className="mt-6">
             <DsaSheet problems={dsaProblems} />

@@ -4,6 +4,7 @@ import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { solvedIds } from "@/data/dsaSolutions";
+import { judgeIdSet } from "@/data/judgeIds";
 import { difficulties, dsaPatterns, type Difficulty, type DsaPattern, type DsaProblem } from "@/data/dsa";
 import { companyTags, type CompanyTag } from "@/data/companies";
 import { DifficultyBadge } from "./ui";
@@ -11,6 +12,14 @@ import { Icon } from "./Icon";
 import { useDsaProgress } from "./auth/useDsaProgress";
 
 const ALL = "all";
+
+/** Does this problem have an on-site page (interactive solver and/or written solution)? */
+const hasPage = (id: string) => judgeIdSet.has(id) || solvedIds.has(id);
+/** Link label + target for a problem's on-site page. */
+function pageLink(id: string) {
+  if (judgeIdSet.has(id)) return { href: `/dsa/${id}#solve`, label: "Solve it here" };
+  return { href: `/dsa/${id}`, label: "Read the solution" };
+}
 
 /** Checkbox to mark a problem solved. Signed-out users are sent to log in. */
 function SolvedToggle({ name, checked, onToggle }: { name: string; checked: boolean; onToggle: () => void }) {
@@ -215,19 +224,18 @@ function DsaSheetView({
                 </span>
                 <DifficultyBadge level={p.difficulty} />
               </div>
-              {p.url ? (
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-1 flex min-h-10 items-center gap-1.5 text-base font-semibold text-brand-900">
+              {hasPage(p.id) ? (
+                <Link href={`/dsa/${p.id}`} className="mt-1 flex min-h-10 items-center gap-1.5 text-base font-semibold text-brand-900 hover:text-brand-600">
                   {p.name}
-                  <Icon name="external" className="h-4 w-4 shrink-0 text-slate-400" />
-                  <span className="sr-only"> (opens in new tab)</span>
-                </a>
+                  <Icon name="arrow" className="h-4 w-4 shrink-0 text-slate-400" />
+                </Link>
               ) : (
                 <p className="mt-1 text-base font-semibold text-brand-900">{p.name}</p>
               )}
               <p className="text-sm text-slate-600">{p.why}</p>
-              {solvedIds.has(p.id) && (
-                <Link href={`/dsa/${p.id}`} className="tap mt-2 text-sm font-semibold text-brand-600 hover:underline">
-                  Read the solution <Icon name="arrow" className="h-4 w-4" />
+              {hasPage(p.id) && (
+                <Link href={pageLink(p.id).href} className="tap mt-2 text-sm font-semibold text-brand-600 hover:underline">
+                  {pageLink(p.id).label} <Icon name="arrow" className="h-4 w-4" />
                 </Link>
               )}
               <div className="mt-3 flex flex-wrap gap-1.5">
@@ -261,19 +269,18 @@ function DsaSheetView({
                   </td>
                   <td className="text-slate-400">{i + 1}</td>
                   <td>
-                    {p.url ? (
-                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="tap font-semibold text-brand-900 hover:text-brand-600">
+                    {hasPage(p.id) ? (
+                      <Link href={`/dsa/${p.id}`} className="tap font-semibold text-brand-900 hover:text-brand-600">
                         {p.name}
-                        <Icon name="external" className="h-3.5 w-3.5 text-slate-400" />
-                        <span className="sr-only"> (opens in new tab)</span>
-                      </a>
+                        <Icon name="arrow" className="h-3.5 w-3.5 text-slate-400" />
+                      </Link>
                     ) : (
                       <span className="font-semibold text-brand-900">{p.name}</span>
                     )}
                     <p className="mt-1 text-xs text-slate-500">{p.why}</p>
-                    {solvedIds.has(p.id) && (
-                      <Link href={`/dsa/${p.id}`} className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline">
-                        Read the solution <Icon name="arrow" className="h-3.5 w-3.5" />
+                    {hasPage(p.id) && (
+                      <Link href={pageLink(p.id).href} className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline">
+                        {pageLink(p.id).label} <Icon name="arrow" className="h-3.5 w-3.5" />
                       </Link>
                     )}
                   </td>

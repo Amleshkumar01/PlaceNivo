@@ -45,7 +45,11 @@ drop policy if exists "read own solved" on public.dsa_solved;
 create policy "read own solved" on public.dsa_solved
   for select to authenticated using ((select auth.uid()) = user_id);
 
--- No insert/update/delete policies: writes go only through the functions below.
+-- Writes go only through the functions below; reads are gated by the policies above.
+-- Grant SELECT explicitly (Supabase's default grants don't always reach the
+-- authenticated role), then remove write access and all anon access.
+grant select on public.activity_events to authenticated;
+grant select on public.dsa_solved      to authenticated;
 revoke insert, update, delete on public.activity_events from anon, authenticated;
 revoke insert, update, delete on public.dsa_solved      from anon, authenticated;
 revoke all on public.activity_events from anon;
@@ -104,11 +108,13 @@ end;
 $$;
 
 -- Daily totals for the signed-in user (powers the streak and the heatmap).
+-- security definer + an explicit user_id filter means it works even if table
+-- grants are off, while still only ever returning the caller's own rows.
 create or replace function public.activity_days()
 returns table (day date, total int, dsa int, aptitude int, interview int)
 language sql
 stable
-security invoker
+security definer
 set search_path = ''
 as $$
   select

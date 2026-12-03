@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { companies } from "@/data/companies";
 import { dsaSolutions } from "@/data/dsaSolutions";
+import { judgeIds } from "@/data/judgeIds";
 import { aptitudeCategories, categoryPath, topicPath } from "@/data/aptitudePractice";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -36,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...Object.keys(dsaSolutions).map((id) => ({
+    ...[...new Set([...Object.keys(dsaSolutions), ...judgeIds])].map((id) => ({
       url: absoluteUrl(`/dsa/${id}`),
       changeFrequency: "monthly" as const,
       priority: 0.6,
