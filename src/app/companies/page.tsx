@@ -7,9 +7,9 @@ import { Breadcrumbs, NextStep, Note, PageHero, SectionHeading } from "@/compone
 import { CompanyLogo } from "@/components/CompanyLogo";
 
 export const metadata = buildMetadata({
-  title: "Company-wise Placement Preparation: TCS, Infosys, Amazon",
+  title: "Company-wise Placement Preparation Guides | PlaceNivo",
   description:
-    "Company-wise placement prep: rounds, focus topics, tips and approximate fresher package ranges for TCS NQT, Infosys, Wipro, Accenture, Capgemini and Amazon.",
+    "Company-wise placement prep: rounds, focus topics, tips and approximate fresher packages for TCS, Infosys, Wipro, Accenture, Capgemini, Cognizant and Amazon.",
   path: "/companies",
 });
 

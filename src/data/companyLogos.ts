@@ -7,6 +7,7 @@ import infosys from "@/image/logos/infosys.png";
 import wipro from "@/image/logos/wipro.png";
 import accenture from "@/image/logos/accenture.png";
 import capgemini from "@/image/logos/capgemini.png";
+import cognizant from "@/image/logos/cognizant.png";
 import amazon from "@/image/logos/amazon.png";
 
 export const companyLogos: Record<string, StaticImageData> = {
@@ -15,5 +16,6 @@ export const companyLogos: Record<string, StaticImageData> = {
   wipro,
   accenture,
   capgemini,
+  cognizant,
   amazon,
 };

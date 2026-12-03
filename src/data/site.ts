@@ -40,7 +40,8 @@ export const footerGroups: { title: string; links: NavLink[] }[] = [
     title: "Plan",
     links: [
       { href: "/roadmap", label: "90-Day Roadmap" },
-      { href: "/#study-plan", label: "Study Plan Calculator" },
+      { href: "/study-plan-calculator", label: "Study Plan Calculator" },
+      { href: "/core-cs", label: "Core CS Notes" },
       { href: "/jobs", label: "Jobs & Internships" },
       { href: "/faq", label: "FAQ" },
     ],
@@ -53,6 +54,7 @@ export const footerGroups: { title: string; links: NavLink[] }[] = [
       { href: "/companies/wipro", label: "Wipro" },
       { href: "/companies/accenture", label: "Accenture" },
       { href: "/companies/capgemini", label: "Capgemini" },
+      { href: "/companies/cognizant", label: "Cognizant GenC" },
       { href: "/companies/amazon", label: "Amazon" },
     ],
   },
@@ -61,6 +63,8 @@ export const footerGroups: { title: string; links: NavLink[] }[] = [
     links: [
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms of Use" },
     ],
   },
 ];

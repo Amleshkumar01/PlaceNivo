@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { solvedIds } from "@/data/dsaSolutions";
 import { buildMetadata, absoluteUrl } from "@/lib/seo";
 import { dsaPatterns, dsaProblems, nivoMethod } from "@/data/dsa";
 import { DsaSheet } from "@/components/DsaSheet";
@@ -7,7 +8,7 @@ import { Icon } from "@/components/Icon";
 import { NextStep, Note, PageHero, SectionHeading, StepNumber } from "@/components/ui";
 
 export const metadata = buildMetadata({
-  title: "DSA Practice for Placements: Pattern-wise Problem Sheet",
+  title: "DSA Sheet for Placements: Pattern-wise Problems | PlaceNivo",
   description:
     "DSA questions for campus placements: a pattern-wise sheet with search, pattern and difficulty filters, company tags (TCS, Infosys, Amazon) and why each matters.",
   path: "/dsa",
@@ -49,7 +50,7 @@ export default function DsaPage() {
           <SectionHeading
             id="sheet"
             title="Problem sheet: search and filter"
-            intro="Type a problem name, or choose a pattern, difficulty and company. Clicking a problem opens the practice page in a new tab."
+            intro={`Type a problem name, or choose a pattern, difficulty and company. Clicking a problem opens it on LeetCode in a new tab. ${solvedIds.size} problems also have a full solution on PlaceNivo: look for "Read the solution".`}
           />
           <div className="mt-6">
             <DsaSheet problems={dsaProblems} />

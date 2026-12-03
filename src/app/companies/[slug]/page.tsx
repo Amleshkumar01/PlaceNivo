@@ -76,6 +76,20 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
         </div>
       </section>
 
+      {company.mainGuide && (
+        <div className="container-page pt-8 sm:pt-10">
+          <div className="flex flex-col gap-4 rounded-2xl border border-brand-100 bg-brand-50/70 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div>
+              <p className="font-semibold text-brand-900">{company.mainGuide.title}</p>
+              <p className="mt-1 text-sm text-slate-600">{company.mainGuide.text}</p>
+            </div>
+            <Link href={company.mainGuide.href} className="btn btn-primary shrink-0">
+              {company.mainGuide.label} <Icon name="arrow" className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      )}
+
       <section className="section" aria-labelledby="roles">
         <div className="container-page">
           <SectionHeading id="roles" title={`Roles freshers apply for at ${company.tag}`} />
@@ -114,7 +128,23 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
         </div>
       </section>
 
-      <section className="section" aria-labelledby="focus">
+      {company.extra && (
+        <section className="section" aria-labelledby="extra">
+          <div className="container-page">
+            <SectionHeading id="extra" title={company.extra.title} intro={company.extra.intro} />
+            <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+              {company.extra.rows.map((r) => (
+                <li key={r.name} className="card">
+                  <h3 className="h3">{r.name}</h3>
+                  <p className="mt-1 text-sm text-slate-600">{r.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section className={`section ${company.extra ? "bg-slate-50/70" : ""}`} aria-labelledby="focus">
         <div className="container-page">
           <SectionHeading id="focus" title="Focus areas: what matters most" />
           <div className="mt-8 grid gap-4 lg:grid-cols-3">
@@ -166,7 +196,7 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
       </section>
 
       {tagged.length > 0 && (
-        <section className="section bg-slate-50/70" aria-labelledby="problems">
+        <section className={`section ${company.extra ? "" : "bg-slate-50/70"}`} aria-labelledby="problems">
           <div className="container-page">
             <SectionHeading
               id="problems"

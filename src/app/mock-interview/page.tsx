@@ -2,11 +2,26 @@ import { buildMetadata } from "@/lib/seo";
 import { hrQuestions, practiceMethod, projectDeepDive, vivaSubjects } from "@/data/interview";
 import { Icon } from "@/components/Icon";
 import { NextStep, Note, PageHero, SectionHeading, StepNumber } from "@/components/ui";
+import { MockSession, type MockQuestion } from "@/components/MockSession";
+import Link from "next/link";
+
+const mockQuestions: MockQuestion[] = [
+  ...hrQuestions.map((q) => ({
+    id: `hr-${q.id}`,
+    q: q.question,
+    kind: "HR" as const,
+    subject: "HR",
+    hint: `${q.framework}\n${q.steps.map((s) => `- ${s}`).join("\n")}\nAvoid: ${q.avoid}`,
+  })),
+  ...vivaSubjects.flatMap((s) =>
+    s.questions.map((q, i) => ({ id: `${s.id}-${i}`, q: q.q, kind: "Technical" as const, subject: s.subject, hint: q.hint })),
+  ),
+];
 
 export const metadata = buildMetadata({
-  title: "Mock Interview Questions for Freshers: HR and Technical",
+  title: "Mock Interview Practice: HR and Technical | PlaceNivo",
   description:
-    "Fresher HR interview questions with answer frameworks, plus the most-asked OOPs, DBMS, OS and Computer Networks viva questions and a self-practice method.",
+    "Practise a timed mock interview: HR questions with answer frameworks and OOPs, DBMS, OS and CN viva questions. Answer out loud, rate yourself, then review.",
   path: "/mock-interview",
 });
 
@@ -15,10 +30,11 @@ export default function MockInterviewPage() {
     <>
       <PageHero
         eyebrow="Mock Interview"
-        title="Mock Interview Preparation: HR and Technical"
-        intro="Selection depends on how you present your knowledge, not just on knowing it. Reading is half the preparation; practising out loud is the real preparation. This page has 3 layers: HR answers, technical viva and a project deep-dive."
+        title="Mock Interview Practice: HR and Technical"
+        intro="Selection depends on how you present your knowledge, not just on knowing it. Start a timed mock below and answer out loud, then use the HR frameworks, technical viva and project deep-dive to improve weak answers."
       >
         <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2 text-sm">
+          <a href="#mock" className="chip">Timed Mock</a>
           <a href="#hr" className="chip">HR Questions</a>
           <a href="#technical" className="chip">Technical Viva</a>
           <a href="#project" className="chip">Project Deep-dive</a>
@@ -26,7 +42,28 @@ export default function MockInterviewPage() {
         </nav>
       </PageHero>
 
-      <section className="section" aria-labelledby="hr">
+      <section className="section" aria-labelledby="mock">
+        <div className="container-page">
+          <SectionHeading
+            id="mock"
+            title="Timed mock interview"
+            intro={`Pick a round and the number of questions. Each question has a timer, then you see what a good answer covers and rate yourself. ${mockQuestions.length} questions in the pool.`}
+          />
+          <div className="mt-6">
+            <MockSession questions={mockQuestions} />
+          </div>
+          <p className="mt-4 text-sm text-slate-600">
+            This is self-practice, not an AI or human evaluation. For a real mock, ask a friend to read the questions and
+            stop you when time runs out. Revise weak technical topics in the{" "}
+            <Link href="/core-cs" className="link">
+              Core CS notes
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section className="section bg-slate-50/70" aria-labelledby="hr">
         <div className="container-page">
           <SectionHeading id="hr" eyebrow="Layer 1" title="HR interview questions with frameworks" intro="Don't memorise answers. Remember the framework and fill it with your own real story." />
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
@@ -52,7 +89,7 @@ export default function MockInterviewPage() {
         </div>
       </section>
 
-      <section className="section bg-slate-50/70" aria-labelledby="technical">
+      <section className="section" aria-labelledby="technical">
         <div className="container-page">
           <SectionHeading
             id="technical"
@@ -104,7 +141,7 @@ export default function MockInterviewPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="project">
+      <section className="section bg-slate-50/70" aria-labelledby="project">
         <div className="container-page">
           <SectionHeading id="project" eyebrow="Layer 3" title="Project deep-dive: the 2-minute structure" intro={projectDeepDive.note} />
           <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -124,7 +161,7 @@ export default function MockInterviewPage() {
         </div>
       </section>
 
-      <section className="section bg-slate-50/70" aria-labelledby="practice">
+      <section className="section" aria-labelledby="practice">
         <div className="container-page">
           <SectionHeading id="practice" title="Self-practice method: record, time, improve" intro="Don't wait for someone to mock-interview you. Your phone is enough." />
           <ol className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">

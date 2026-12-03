@@ -6,7 +6,11 @@ const base = process.argv[2] ?? "http://localhost:3000";
 const routes = [
   "/", "/dsa", "/aptitude", "/resume", "/mock-interview", "/companies",
   "/companies/tcs", "/companies/infosys", "/companies/wipro", "/companies/accenture",
-  "/companies/capgemini", "/companies/amazon", "/roadmap", "/jobs", "/tcs-nqt-preparation", "/ats-resume-checker", "/faq", "/about", "/contact",
+  "/companies/capgemini", "/companies/cognizant", "/companies/amazon", "/roadmap", "/jobs", "/tcs-nqt-preparation", "/ats-resume-checker", "/faq", "/about", "/contact",
+  "/core-cs", "/study-plan-calculator", "/privacy", "/terms",
+  "/dsa/two-sum", "/dsa/best-time-stock", "/dsa/move-zeroes", "/dsa/valid-palindrome", "/dsa/valid-anagram",
+  "/dsa/contains-duplicate", "/dsa/valid-parentheses", "/dsa/reverse-linked-list", "/dsa/binary-search", "/dsa/climbing-stairs",
+  "/aptitude/arithmetic/percentages", "/aptitude/logical-reasoning",
 ];
 const longTitleRoutes = new Set(["/tcs-nqt-preparation"]);
 
@@ -44,6 +48,9 @@ for (const route of routes) {
   // Owner-specified long titles (brand suffix requested) are allowed up to 75 chars.
   const maxTitle = longTitleRoutes.has(route) ? 75 : 60;
   if (title.length < 50 || title.length > maxTitle) problems.push(`title ${title.length} chars`);
+  if (!title.includes("PlaceNivo")) problems.push("no brand in title");
+  const h1Text = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "").trim() ?? "";
+  if (/^Practice Questions$/i.test(h1Text)) problems.push("generic h1");
   if (desc.length < 140 || desc.length > 160) problems.push(`desc ${desc.length} chars`);
   if (canonical !== expectedCanonical) problems.push(`canonical ${canonical}`);
   if (!ogImage || !twImage || twCard !== "summary_large_image" || ogTitle !== title) problems.push("og/twitter");
@@ -61,13 +68,24 @@ for (const route of routes) {
   rows.push({ route, title, t: title.length, d: desc.length, jsonLd: jsonLd.join(",") || "-", ok: problems.length ? problems.join("; ") : "OK" });
 }
 
-for (const extra of ["/sitemap.xml", "/robots.txt", "/opengraph-image", "/twitter-image", "/companies/not-a-company"]) {
+for (const extra of ["/sitemap.xml", "/robots.txt", "/opengraph-image", "/twitter-image", "/companies/not-a-company", "/dsa/not-a-problem"]) {
   const res = await fetch(base + extra);
-  const expected = extra.includes("not-a-company") ? 404 : 200;
+  const expected = extra.includes("not-a-") ? 404 : 200;
   const ok = res.status === expected;
   if (!ok) failures++;
   rows.push({ route: extra, title: res.headers.get("content-type") ?? "", t: "", d: "", jsonLd: "", ok: ok ? `OK (${res.status})` : `status ${res.status}` });
 }
+
+// Every URL in the sitemap must load.
+const sitemap = await (await fetch(base + "/sitemap.xml")).text();
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const broken = [];
+for (const u of urls) {
+  const res = await fetch(u.replace("https://placenivo.in", base));
+  if (res.status !== 200) broken.push(`${res.status} ${u}`);
+}
+if (broken.length) failures++;
+rows.push({ route: `sitemap URLs (${urls.length})`, title: "", t: "", d: "", jsonLd: "", ok: broken.length ? broken.join("; ") : "OK (all 200)" });
 
 console.table(rows);
 console.log(failures ? `${failures} route(s) need attention` : "All SEO checks passed");

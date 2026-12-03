@@ -20,7 +20,12 @@ export async function generateMetadata({ params }: Props) {
   const category = getAptitudeCategory((await params).category);
   if (!category) notFound();
   return buildMetadata({
-    title: `${category.name} Practice Questions | PlaceNivo`,
+    title:
+      [
+        `${category.name} Practice Questions | PlaceNivo`,
+        `${category.name} Questions with Solutions | PlaceNivo`,
+        `${category.name} Aptitude Questions and Answers | PlaceNivo`,
+      ].find((t) => t.length >= 50 && t.length <= 60) ?? `${category.name} Practice Questions | PlaceNivo`,
     description: `Practise ${category.name.toLowerCase()} for placements across ${category.topics.length} topics. Choose a topic, solve sample MCQs and learn from instant feedback and step-by-step solutions.`,
     path: categoryPath(category.slug),
   });

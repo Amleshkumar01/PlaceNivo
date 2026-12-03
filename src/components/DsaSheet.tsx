@@ -1,7 +1,9 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { solvedIds } from "@/data/dsaSolutions";
 import { difficulties, dsaPatterns, type Difficulty, type DsaPattern, type DsaProblem } from "@/data/dsa";
 import { companyTags, type CompanyTag } from "@/data/companies";
 import { DifficultyBadge } from "./ui";
@@ -194,6 +196,11 @@ function DsaSheetView({
                 <p className="mt-1 text-base font-semibold text-brand-900">{p.name}</p>
               )}
               <p className="text-sm text-slate-600">{p.why}</p>
+              {solvedIds.has(p.id) && (
+                <Link href={`/dsa/${p.id}`} className="tap mt-2 text-sm font-semibold text-brand-600 hover:underline">
+                  Read the solution <Icon name="arrow" className="h-4 w-4" />
+                </Link>
+              )}
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {p.companies.map((c) => (
                   <span key={c} className="badge bg-slate-100 text-slate-700">
@@ -231,6 +238,11 @@ function DsaSheetView({
                       <span className="font-semibold text-brand-900">{p.name}</span>
                     )}
                     <p className="mt-1 text-xs text-slate-500">{p.why}</p>
+                    {solvedIds.has(p.id) && (
+                      <Link href={`/dsa/${p.id}`} className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline">
+                        Read the solution <Icon name="arrow" className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
                   </td>
                   <td className="whitespace-nowrap">{p.pattern}</td>
                   <td>

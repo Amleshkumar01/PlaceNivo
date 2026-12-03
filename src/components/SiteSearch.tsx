@@ -154,8 +154,8 @@ export function SiteSearch({ index }: { index: SearchItem[] }) {
         </ul>
       )}
 
-      {/* One row that scrolls sideways if needed, instead of wrapping onto a second line */}
-      <div className="-mx-1 mt-3 flex items-center gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {/* Chips wrap onto a second line instead of being cut off */}
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         <span className="shrink-0 text-xs font-medium text-slate-500">Popular:</span>
         {popular.map((p) => (
           <button key={p} type="button" className="chip shrink-0 whitespace-nowrap" onClick={() => {

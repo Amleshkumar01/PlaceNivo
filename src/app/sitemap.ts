@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { companies } from "@/data/companies";
+import { dsaSolutions } from "@/data/dsaSolutions";
 import { aptitudeCategories, categoryPath, topicPath } from "@/data/aptitudePractice";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -14,9 +15,13 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/roadmap", priority: 0.8 },
   { path: "/jobs", priority: 0.7 },
   { path: "/tcs-nqt-preparation", priority: 0.8 },
+  { path: "/core-cs", priority: 0.8 },
+  { path: "/study-plan-calculator", priority: 0.6 },
   { path: "/faq", priority: 0.6 },
   { path: "/about", priority: 0.4 },
   { path: "/contact", priority: 0.3 },
+  { path: "/privacy", priority: 0.2 },
+  { path: "/terms", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -30,6 +35,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(`/companies/${c.slug}`),
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    ...Object.keys(dsaSolutions).map((id) => ({
+      url: absoluteUrl(`/dsa/${id}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
     ...aptitudeCategories.flatMap((category) => [
       { url: absoluteUrl(categoryPath(category.slug)), changeFrequency: "monthly" as const, priority: 0.8 },

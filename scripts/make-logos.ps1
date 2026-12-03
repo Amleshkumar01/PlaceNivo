@@ -56,6 +56,7 @@ $map = [ordered]@{
   "accenture" = "images_5.png"
   "capgemini" = "images.png"
   "amazon"    = "amzon.jpg"
+  "cognizant" = "images_1.png"
 }
 foreach ($slug in $map.Keys) {
   [LogoTool]::Run("$root\src\image\$($map[$slug])", "$out\$slug.png", 12.0, 60.0, 4)

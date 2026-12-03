@@ -4,7 +4,7 @@ import { Icon, type IconName } from "@/components/Icon";
 import { NextStep, Note, PageHero, SectionHeading, StepNumber } from "@/components/ui";
 
 export const metadata = buildMetadata({
-  title: "Fresher Jobs and Internships: Official Sources Guide",
+  title: "Fresher Jobs and Internships: Official Sources | PlaceNivo",
   description:
     "Find fresher jobs, internships and off-campus drives through official career portals. A step-by-step off-campus plan and how to spot fake job offers.",
   path: "/jobs",

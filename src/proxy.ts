@@ -1,20 +1,23 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { companies } from "@/data/companies";
+import { solvedIds } from "@/data/dsaSolutions";
 
-const knownSlugs = new Set(companies.map((c) => c.slug));
+const knownCompanies = new Set(companies.map((c) => c.slug));
 
 /**
- * Unknown company slugs must return a real HTTP 404 (not a soft 404),
- * so search engines never index /companies/<typo>.
+ * Unknown company slugs and unknown DSA solution ids must return a real HTTP 404
+ * (not a soft 404), so search engines never index /companies/<typo> or /dsa/<typo>.
  */
 export function proxy(request: NextRequest) {
-  const slug = request.nextUrl.pathname.split("/")[2]?.toLowerCase();
-  if (slug && !knownSlugs.has(slug)) {
+  const [, section, slug] = request.nextUrl.pathname.split("/");
+  const id = slug?.toLowerCase();
+  const known = section === "companies" ? knownCompanies : solvedIds;
+  if (id && !known.has(id)) {
     return NextResponse.rewrite(new URL("/__page-not-found", request.url));
   }
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: "/companies/:slug",
+  matcher: ["/companies/:slug", "/dsa/:slug"],
 };

@@ -50,7 +50,7 @@ export default async function AptitudeTopicPage(props: Props) {
       ])} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "LearningResource",
-        name: `${topic.name} Practice Questions`,
+        name: `${topic.name} Aptitude Questions with Solutions`,
         description: topic.method,
         url: absoluteUrl(path),
         learningResourceType: "Practice questions",
@@ -59,7 +59,7 @@ export default async function AptitudeTopicPage(props: Props) {
         isAccessibleForFree: true,
         about: { "@type": "Thing", name: topic.name },
       }} />
-      <AptitudeHero eyebrow={`PlaceNivo / ${category.shortName}`} icon={category.icon} title="Practice Questions" intro={`${topic.name}: choose an option, check your answer and read the solution.`}>
+      <AptitudeHero eyebrow={`PlaceNivo / ${category.shortName}`} icon={category.icon} title={`${topic.name} Aptitude Questions with Solutions`} intro={`${topic.name}: choose an option, check your answer and read the solution.`}>
         <div className="mt-5 flex flex-wrap gap-2">
           <span className="badge bg-brand-100 text-brand-800">{topic.name}</span>
           <span className="badge bg-accent-100 text-accent-800">Interactive practice</span>

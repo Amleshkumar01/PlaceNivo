@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import { NextStep, Note, PageHero, SectionHeading } from "@/components/ui";
 
 export const metadata = buildMetadata({
-  title: "90-Day Placement Preparation Roadmap for BTech CSE",
+  title: "90-Day Placement Roadmap for BTech CSE | PlaceNivo",
   description:
     "A 90-day placement preparation roadmap: 3 phases, weekly targets for DSA, aptitude, core CS and mock interviews, and a sample daily routine for 2-3 hours a day.",
   path: "/roadmap",
@@ -67,6 +67,12 @@ export default function RoadmapPage() {
                 </li>
               ))}
             </ol>
+            <p className="mt-5 text-sm text-slate-600">
+              Study material for these targets:{" "}
+              <Link href="/core-cs" className="link">Core CS notes (OOPs, DBMS, OS, CN)</Link>,{" "}
+              <Link href="/dsa" className="link">DSA sheet</Link> and{" "}
+              <Link href="/aptitude" className="link">aptitude practice</Link>.
+            </p>
           </div>
         </section>
       ))}
@@ -103,7 +109,7 @@ export default function RoadmapPage() {
             </ul>
             <p className="mt-6 text-sm text-slate-600">
               Want a split based on your own days and hours? Use the{" "}
-              <Link href="/#study-plan" className="link">
+              <Link href="/study-plan-calculator" className="link">
                 Study Plan Calculator
               </Link>
               .

@@ -5,9 +5,9 @@
 
 import type { DsaPattern } from "./dsa";
 
-export type CompanyTag = "TCS" | "Infosys" | "Wipro" | "Accenture" | "Capgemini" | "Amazon";
+export type CompanyTag = "TCS" | "Infosys" | "Wipro" | "Accenture" | "Capgemini" | "Cognizant" | "Amazon";
 
-export const companyTags: CompanyTag[] = ["TCS", "Infosys", "Wipro", "Accenture", "Capgemini", "Amazon"];
+export const companyTags: CompanyTag[] = ["TCS", "Infosys", "Wipro", "Accenture", "Capgemini", "Cognizant", "Amazon"];
 
 export type CompanyType = "Service-Based" | "Product-Based";
 
@@ -35,32 +35,42 @@ export interface Company {
   tips: string[];
   /** Approximate fresher CTC seen in past campus seasons. Awareness only. */
   packages: { role: string; range: string }[];
+  /** Optional link to a deeper standalone guide (avoids duplicating its content here). */
+  mainGuide?: { href: string; title: string; text: string; label: string };
+  /** Optional extra section, e.g. a technical skill-cluster table. */
+  extra?: { title: string; intro?: string; rows: { name: string; detail: string }[] };
 }
 
 export const companies: Company[] = [
   {
     slug: "tcs",
     tag: "TCS",
-    name: "TCS (TCS NQT)",
+    name: "TCS",
     cardLine: "One NQT score decides Ninja, Digital or Prime. Aptitude speed matters most.",
     type: "Service-Based",
     color: "#1d4fd8",
     careersUrl: "https://www.tcs.com/careers",
-    seoTitle: "TCS NQT Preparation 2026: Pattern, Rounds and Tips",
+    seoTitle: "TCS Placement Guide: Ninja, Digital and Prime | PlaceNivo",
     seoDescription:
-      "TCS NQT preparation guide for freshers: test pattern, Ninja, Digital and Prime roles, round-wise tips, DSA patterns and aptitude topics that actually appear.",
+      "TCS placement guide for freshers: how Ninja, Digital and Prime roles differ, what the technical, managerial and HR interviews ask, and approximate packages.",
     intro:
-      "TCS hires most freshers through the TCS NQT (National Qualifier Test). Your NQT score decides whether you are considered for a Ninja, Digital or Prime interview, so aptitude speed and the two coding questions matter most.",
+      "TCS hires most freshers through the TCS NQT (National Qualifier Test). Your NQT score decides whether you are considered for a Ninja, Digital or Prime interview. This page covers the roles, the interview rounds and what to expect after the test.",
+    mainGuide: {
+      href: "/tcs-nqt-preparation",
+      title: "Preparing for the NQT itself?",
+      text: "The full TCS NQT guide has the section-wise pattern, the syllabus, a 30-day plan, shortcuts and common mistakes.",
+      label: "Open the TCS NQT guide",
+    },
     roles: [
       { name: "Ninja", note: "Entry-level role. A good Foundation section score is enough." },
       { name: "Digital", note: "Needs a strong Advanced section and coding. The interview is more technical." },
       { name: "Prime", note: "The highest band. Needs strong coding and advanced aptitude." },
     ],
     rounds: [
-      { name: "NQT Part A: Foundation", detail: "Numerical Ability, Verbal Ability and Reasoning Ability. Each section is timed separately, so sectional speed is essential." },
-      { name: "NQT Part B: Advanced", detail: "Advanced quant and reasoning plus a coding section (usually 2 problems: one easy, one medium). This part decides Digital/Prime." },
-      { name: "Technical Interview", detail: "Basics of one language, OOPs, DBMS/SQL, your resume projects and sometimes a short coding question." },
-      { name: "Managerial + HR", detail: "Situational questions, relocation, shifts, documents and 'Tell me about yourself'. TR, MR and HR often happen in one sitting." },
+      { name: "TCS NQT (online test)", detail: "A Foundation part (aptitude, verbal, reasoning) and an Advanced part (harder aptitude and coding). Your score here shortlists you for a Ninja, Digital or Prime interview. See the TCS NQT guide for the full pattern." },
+      { name: "Technical Interview", detail: "Basics of one language, OOPs, DBMS/SQL, your resume projects and sometimes a short coding question. Digital and Prime interviews go deeper into DSA and your project's design." },
+      { name: "Managerial Round", detail: "How you handle situations: a tight deadline, a disagreement in a team, learning a new technology quickly. Answer with a real example and what you did." },
+      { name: "HR Round", detail: "Relocation, night shifts, documents and 'Tell me about yourself'. The technical, managerial and HR rounds often happen in one sitting on the same day." },
     ],
     focus: {
       dsaPatterns: ["Arrays", "Strings", "Two Pointers", "Linked List", "Binary Search"],
@@ -68,11 +78,11 @@ export const companies: Company[] = [
       coreCS: ["The 4 pillars of OOPs", "DBMS basics and SQL queries", "Fundamentals of one language (C/C++/Java/Python)"],
     },
     tips: [
-      "Every section has its own timer. If you get stuck in one, you cannot borrow time from another, so practise all three sections daily.",
-      "In coding, finish the easy problem first and pass all test cases before moving to the medium one.",
-      "Read the input/output format carefully. Many students fail test cases only because they read input wrongly.",
-      "Know the basics of your chosen language well (pointers, strings, OOPs) for the interview.",
-      "Check the official TCS NQT notification every season. The pattern changes in small ways.",
+      "Prepare a 1-minute 'Tell me about yourself' that ends with your best project. Most TCS interviews start here.",
+      "Be ready to write a short program on paper: reverse a string, check a palindrome, find the second largest number.",
+      "Revise the 4 OOPs pillars with one real example each, and 5-6 SQL queries (JOIN, GROUP BY, second highest salary).",
+      "For Digital and Prime, expect questions on the time complexity of your NQT coding approach and on your project's design.",
+      "Keep all documents ready (mark sheets, ID, NQT registration). Missing documents delay the offer.",
     ],
     packages: [
       { role: "Ninja", range: "about 3.4 - 3.6 LPA" },
@@ -88,7 +98,7 @@ export const companies: Company[] = [
     type: "Service-Based",
     color: "#0e7490",
     careersUrl: "https://www.infosys.com/careers/",
-    seoTitle: "Infosys Placement Preparation: Test Pattern and Tips",
+    seoTitle: "Infosys Placement Prep: Test Pattern and Tips | PlaceNivo",
     seoDescription:
       "Infosys placement preparation for freshers: SE, DSE and Specialist Programmer roles, online test pattern, pseudocode, puzzles, DBMS and interview tips.",
     intro:
@@ -123,12 +133,12 @@ export const companies: Company[] = [
   {
     slug: "wipro",
     tag: "Wipro",
-    name: "Wipro (Elite NTH)",
+    name: "Wipro",
     cardLine: "Elite National Talent Hunt: aptitude, essay and coding. Don't ignore the essay.",
     type: "Service-Based",
     color: "#7c3aed",
     careersUrl: "https://careers.wipro.com/",
-    seoTitle: "Wipro Elite NTH Preparation: Pattern, Essay, Coding",
+    seoTitle: "Wipro Elite NTH Prep: Pattern, Essay, Coding | PlaceNivo",
     seoDescription:
       "Wipro Elite NTH preparation guide: online assessment pattern, essay writing tips, two coding questions and technical and HR interview advice for freshers.",
     intro:
@@ -166,7 +176,7 @@ export const companies: Company[] = [
     type: "Service-Based",
     color: "#9333ea",
     careersUrl: "https://www.accenture.com/in-en/careers",
-    seoTitle: "Accenture Placement Preparation: Rounds and Tips 2026",
+    seoTitle: "Accenture Placement Prep: Rounds and Tips | PlaceNivo",
     seoDescription:
       "Accenture placement preparation for freshers: cognitive and technical assessment, coding round, communication test, interview tips and ASE role details.",
     intro:
@@ -205,7 +215,7 @@ export const companies: Company[] = [
     type: "Service-Based",
     color: "#0284c7",
     careersUrl: "https://www.capgemini.com/in-en/careers/",
-    seoTitle: "Capgemini Placement Preparation: Game-Based Aptitude",
+    seoTitle: "Capgemini Prep: Game-Based Aptitude and Tips | PlaceNivo",
     seoDescription:
       "Capgemini placement preparation guide: game-based aptitude, pseudocode and technical MCQs, English communication test and practical interview tips.",
     intro:
@@ -237,14 +247,67 @@ export const companies: Company[] = [
     ],
   },
   {
+    slug: "cognizant",
+    tag: "Cognizant",
+    name: "Cognizant",
+    cardLine: "GenC, GenC Pro or GenC Next: a spoken English test, aptitude, then a Java/Python + SQL assessment.",
+    type: "Service-Based",
+    color: "#1e3a8a",
+    careersUrl: "https://careers.cognizant.com/in-en/",
+    seoTitle: "Cognizant GenC Preparation: Pattern and Rounds | PlaceNivo",
+    seoDescription:
+      "Cognizant GenC preparation for freshers: GenC, GenC Pro and GenC Next roles, communication and aptitude tests, skill clusters, interview tips and eligibility.",
+    intro:
+      "Cognizant hires freshers through its GenC (Generation Cognizant) programme. In recent campus drives everyone is first assessed for GenC, and strong academics, assessment scores and interview performance can move you up to GenC Pro or GenC Next. The spoken English test comes early and filters out many candidates, so don't prepare only for coding.",
+    roles: [
+      { name: "GenC (Programmer Analyst Trainee)", note: "The base fresher category. Everyone is first evaluated for this." },
+      { name: "GenC Pro (Programmer Analyst)", note: "A higher category based on your profile and assessment performance." },
+      { name: "GenC Next (Programmer Analyst)", note: "The highest fresher category. Recent drives asked for a stricter academic cut-off and strong technical scores." },
+    ],
+    rounds: [
+      { name: "Registration and screening", detail: "You fill in your academic details, resume and certifications. Names, dates and marks must match your documents exactly, or you can be rejected later in verification." },
+      { name: "Communication Assessment", detail: "An automated spoken and written English test: listening, repeating sentences, reading aloud and short answers. It is reported as an elimination round." },
+      { name: "Aptitude Assessment", detail: "Quantitative aptitude, logical reasoning and verbal ability. Some recent drives have reported game-based reasoning questions too." },
+      { name: "Technical Assessment", detail: "Based on your skill cluster (usually Java or Python with ANSI SQL). Expect coding questions plus SQL and web or cloud basics. Some drives hold this round offline at a centre." },
+      { name: "Technical Interview", detail: "Your cluster language, SQL queries, your projects and anything on your resume. Be ready to write or explain code and answer follow-up questions." },
+      { name: "Category mapping and LOI", detail: "Cognizant maps you to GenC, GenC Pro or GenC Next and sends a Letter of Intent (LOI) if you are selected. Clearing the tests does not guarantee a higher category." },
+    ],
+    focus: {
+      dsaPatterns: ["Arrays", "Strings", "Hashing", "Stack", "Linked List"],
+      aptitude: ["Percentages", "Ratio and Proportion", "Time and Work", "Seating Arrangement", "Reading Comprehension", "Sentence Correction"],
+      coreCS: ["Core Java or Python fundamentals", "ANSI SQL: joins, subqueries, GROUP BY", "OOPs", "HTML, CSS and JavaScript basics", "Cloud basics (IaaS, PaaS, SaaS)"],
+    },
+    extra: {
+      title: "Cognizant technical skill clusters",
+      intro: "In recent campus drives, the technical assessment was based on a skill cluster. You can state a preference, but Cognizant decides the final cluster. Prepare the one in your assessment email.",
+      rows: [
+        { name: "Cluster 1 (default)", detail: "Java, ANSI SQL, HTML, CSS and JavaScript. Most questions are on Java and SQL." },
+        { name: "Cluster 2", detail: "Python, ANSI SQL and cloud fundamentals." },
+        { name: "Cluster 3", detail: "C#, ANSI SQL, HTML, CSS and JavaScript." },
+      ],
+    },
+    tips: [
+      "Practise speaking English aloud for 10 minutes a day: read a paragraph, then summarise it in your own words. The communication round removes many students who only practised coding.",
+      "Pick the cluster language (usually Java or Python) and go deep in it, instead of studying three languages a little.",
+      "Give SQL its own practice time. Write queries by hand: JOINs, GROUP BY with HAVING, subqueries and the second highest salary.",
+      "Check the eligibility in your own drive's notification. Recent drives used about 60% for GenC and GenC Pro and about 70% with no standing arrears for GenC Next, but this can change.",
+      "Cognizant does not charge any fee at any stage of hiring. Treat any request for money as a scam.",
+    ],
+    packages: [
+      { role: "GenC", range: "about 4 LPA" },
+      { role: "GenC Pro", range: "about 5.4 LPA" },
+      { role: "GenC Next", range: "about 6.75 LPA" },
+    ],
+  },
+  {
     slug: "amazon",
     tag: "Amazon",
-    name: "Amazon (Product Company)",
+    name: "Amazon",
     cardLine: "2 DSA problems in the online assessment, then 2-3 technical rounds and a Bar Raiser.",
     type: "Product-Based",
     color: "#ea580c",
     careersUrl: "https://www.amazon.jobs/",
-    seoTitle: "Amazon SDE Fresher Interview Prep: DSA, OA and Rounds",
+    seoTitle: "Amazon SDE Fresher Prep: DSA, OA and Rounds | PlaceNivo",
     seoDescription:
       "Amazon SDE fresher preparation: online assessment, DSA patterns (Trees, Graphs, DP), technical rounds, Bar Raiser and STAR answers for Leadership Principles.",
     intro:

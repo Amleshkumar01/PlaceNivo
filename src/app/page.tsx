@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 import { companies } from "@/data/companies";
 import { faqs } from "@/data/faq";
 import { dsaPatterns, dsaProblems } from "@/data/dsa";
-import { aptitudeSections } from "@/data/aptitude";
+import { aptitudeCategories } from "@/data/aptitudePractice";
 import { JsonLd } from "@/components/JsonLd";
 import { Icon, type IconName } from "@/components/Icon";
 import { NextStep, SectionHeading } from "@/components/ui";
@@ -22,7 +22,7 @@ export const metadata = buildMetadata({
   path: "/",
 });
 
-const aptitudeTopicCount = aptitudeSections.reduce((n, s) => n + s.topics.length, 0);
+const aptitudeTopicCount = aptitudeCategories.reduce((n, c) => n + c.topics.length, 0);
 
 const stats: { value: string; label: string; icon: IconName }[] = [
   { value: String(dsaProblems.length), label: "DSA problems", icon: "code" },
@@ -62,7 +62,7 @@ const smallTiles: { href: string; title: string; text: string; cta: string; icon
   {
     href: "/companies",
     title: "Companies",
-    text: "Round-by-round guides for TCS, Infosys, Wipro, Accenture, Capgemini and Amazon.",
+    text: "Round-by-round guides for TCS, Infosys, Wipro, Accenture, Capgemini, Cognizant and Amazon.",
     cta: "Explore",
     icon: "building",
     tint: "border-emerald-100 bg-gradient-to-br from-emerald-50 to-white",
@@ -74,7 +74,7 @@ const journey: { title: string; text: string; icon: IconName }[] = [
   { title: "Learn the basics", text: "One language, OOPs, DBMS", icon: "book" },
   { title: "Practise daily", text: "DSA patterns + timed aptitude", icon: "code" },
   { title: "Build your resume", text: "ATS-friendly, honest numbers", icon: "file" },
-  { title: "Crack interviews", text: "Mock HR + technical rounds", icon: "trophy" },
+  { title: "Crack interviews", text: "Timed mock HR + technical rounds", icon: "trophy" },
 ];
 
 const promises = [
@@ -85,10 +85,12 @@ const promises = [
 ];
 
 const resources: { href: string; tag: string; title: string; text: string; icon: IconName; from: string; to: string }[] = [
-  { href: "/dsa", tag: "Interview Prep", title: `${dsaProblems.length} must-do DSA questions`, text: "Pattern-wise, with company tags.", icon: "code", from: "from-brand-600", to: "to-brand-300" },
+  { href: "/dsa", tag: "DSA Practice", title: `${dsaProblems.length} must-do DSA questions`, text: "Pattern-wise, with company tags.", icon: "code", from: "from-brand-600", to: "to-brand-300" },
   { href: "/resume", tag: "Career Guide", title: "Build an ATS-friendly resume", text: "Checklist, bullet formula, mistakes.", icon: "file", from: "from-orange-500", to: "to-amber-300" },
   { href: "/roadmap", tag: "Placement Plan", title: "Complete 90-day roadmap", text: "Week-by-week targets.", icon: "map", from: "from-accent-600", to: "to-accent-200" },
-  { href: "/companies/tcs", tag: "Company Guide", title: "How to crack TCS NQT", text: "Sections, coding, interview.", icon: "target", from: "from-emerald-600", to: "to-emerald-300" },
+  { href: "/tcs-nqt-preparation", tag: "Company Guide", title: "How to crack TCS NQT", text: "Pattern, syllabus, 30-day plan.", icon: "target", from: "from-emerald-600", to: "to-emerald-300" },
+  { href: "/mock-interview#mock", tag: "Interview Prep", title: "Timed mock interview", text: "Answer out loud, rate yourself, review.", icon: "mic", from: "from-rose-500", to: "to-rose-300" },
+  { href: "/core-cs", tag: "Core CS", title: "OOPs, DBMS, OS and CN notes", text: "Short notes and viva questions.", icon: "book", from: "from-sky-600", to: "to-sky-300" },
 ];
 
 export default function HomePage() {
@@ -186,7 +188,7 @@ export default function HomePage() {
           <h2 id="logo-strip" className="text-center text-xs font-semibold uppercase tracking-wider text-slate-500 sm:text-sm">
             Preparation guides for top hiring companies
           </h2>
-          <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             {companies.map((c) => (
               <li key={c.slug}>
                 <Link
@@ -258,7 +260,7 @@ export default function HomePage() {
           </div>
 
           {/* Banner (glass on gradient) */}
-          <div className="reveal relative mt-4 overflow-hidden rounded-3xl border border-brand-100 bg-gradient-to-r from-brand-50 via-accent-50 to-brand-50 p-5 sm:p-7">
+          <Link href="/jobs" className="reveal group relative mt-4 block overflow-hidden rounded-3xl border border-brand-100 bg-gradient-to-r from-brand-50 via-accent-50 to-brand-50 p-5 transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_12px_28px_-14px_rgba(37,99,235,0.35)] sm:p-7">
             <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent-500/20 blur-2xl" aria-hidden="true" />
             <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-start gap-4">
@@ -266,10 +268,7 @@ export default function HomePage() {
                   <Icon name="briefcase" className="h-6 w-6" />
                 </span>
                 <div>
-                  <h3 className="flex flex-wrap items-center gap-2 text-lg font-bold text-brand-900">
-                    Jobs &amp; Internships
-                    <span className="badge bg-accent-600 text-white">New</span>
-                  </h3>
+                  <h3 className="text-lg font-bold text-brand-900">Jobs &amp; Internships: official sources</h3>
                   <p className="mt-1 text-sm text-slate-600">
                     Official career portals, an off-campus application plan and how to spot fake job offers.
                   </p>
@@ -283,11 +282,11 @@ export default function HomePage() {
                   </ul>
                 </div>
               </div>
-              <Link href="/jobs" className="btn shrink-0 bg-brand-900 text-white hover:bg-brand-800">
+              <span className="btn shrink-0 bg-brand-900 text-white group-hover:bg-brand-800">
                 Explore jobs guide <Icon name="arrow" className="h-4 w-4" />
-              </Link>
+              </span>
             </div>
-          </div>
+          </Link>
         </div>
       </section>
 
@@ -409,6 +408,13 @@ export default function HomePage() {
           <div className="mt-8">
             <StudyPlanCalculator />
           </div>
+          <p className="mt-4 text-sm text-slate-600">
+            Want to bookmark it?{" "}
+            <Link href="/study-plan-calculator" className="link">
+              Open the study plan calculator on its own page
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
@@ -421,7 +427,7 @@ export default function HomePage() {
             title="Popular preparation guides"
             action={{ href: "/roadmap", label: "Start with the roadmap" }}
           />
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {resources.map((r) => (
               <li key={r.title} className="reveal">
                 <Link href={r.href} className="card card-hover flex h-full flex-col overflow-hidden p-0">
@@ -465,10 +471,20 @@ export default function HomePage() {
               Tell us what to add or fix. Every message is read, and the site gets better because of it.
             </p>
             <ul className="relative mt-4 grid grid-cols-2 gap-2 text-xs font-medium text-slate-700">
-              {["Report an error", "Suggest a topic", "Request a company", "Share feedback"].map((t) => (
-                <li key={t} className="glass flex items-center gap-1.5 px-3 py-2">
-                  <Icon name="check" className="h-3.5 w-3.5 text-brand-600" />
-                  {t}
+              {[
+                { label: "Report an error", subject: "Error" },
+                { label: "Suggest a topic", subject: "New topic" },
+                { label: "Request a company", subject: "New company" },
+                { label: "Share feedback", subject: "Feedback" },
+              ].map((t) => (
+                <li key={t.label}>
+                  <a
+                    href={`mailto:${site.email}?subject=${encodeURIComponent(`${t.subject}: `)}`}
+                    className="glass flex min-h-11 items-center gap-1.5 px-3 py-2 transition hover:bg-white hover:text-brand-700"
+                  >
+                    <Icon name="mail" className="h-3.5 w-3.5 shrink-0 text-brand-600" />
+                    {t.label}
+                  </a>
                 </li>
               ))}
             </ul>

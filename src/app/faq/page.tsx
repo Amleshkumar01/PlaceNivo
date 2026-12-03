@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { NextStep, PageHero } from "@/components/ui";
 
 export const metadata = buildMetadata({
-  title: "Placement Preparation FAQ: Answers for BTech Students",
+  title: "Placement Preparation FAQ for BTech Students | PlaceNivo",
   description:
     "Placement preparation FAQ: when to start, which language for DSA, how many hours a day, eligibility, service vs product companies and how to use this site.",
   path: "/faq",

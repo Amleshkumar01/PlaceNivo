@@ -14,6 +14,7 @@ export const jobSources: JobSource[] = [
   { name: "Wipro Careers", url: "https://careers.wipro.com/", kind: "Company careers", note: "Elite NTH and other fresher hiring drives." },
   { name: "Accenture Careers (India)", url: "https://www.accenture.com/in-en/careers", kind: "Company careers", note: "ASE and campus / off-campus fresher roles." },
   { name: "Capgemini Careers (India)", url: "https://www.capgemini.com/in-en/careers/", kind: "Company careers", note: "Analyst roles and fresher hiring." },
+  { name: "Cognizant Careers (India)", url: "https://careers.cognizant.com/in-en/", kind: "Company careers", note: "GenC, GenC Pro and GenC Next fresher hiring." },
   { name: "Amazon Jobs", url: "https://www.amazon.jobs/", kind: "Company careers", note: "SDE-1 and SDE intern roles. Filter by 'University'." },
   { name: "Internshala", url: "https://internshala.com/", kind: "Internships", note: "Student internships, many remote and part-time." },
   { name: "LinkedIn Jobs", url: "https://www.linkedin.com/jobs/", kind: "Job board", note: "Set job alerts for 'fresher', 'graduate engineer trainee', 'SDE intern'." },
