@@ -71,7 +71,7 @@ async function Dashboard() {
   const totals = rows.reduce((t, d) => ({ dsa: t.dsa + d.dsa, aptitude: t.aptitude + d.aptitude, interview: t.interview + d.interview }), { dsa: 0, aptitude: 0, interview: 0 });
   const solvedCount = solved.count ?? 0;
   const solvedPct = Math.round((solvedCount / dsaProblems.length) * 100);
-  const loadFailed = Boolean(days.error);
+  const loadError = days.error;
 
   const stats: { label: string; value: string; sub: string; icon: IconName; tone: string }[] = [
     { label: "Current streak", value: `${streak.current} day${streak.current === 1 ? "" : "s"}`, sub: streak.doneToday ? "Done for today" : streak.current ? "Practise today to keep it" : "Solve one problem to start", icon: "flame", tone: streak.doneToday ? "bg-orange-500" : "bg-slate-400" },
@@ -96,10 +96,17 @@ async function Dashboard() {
         </div>
       </div>
 
-      {loadFailed && (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-          Couldn&apos;t load your activity. If you just set up Supabase, run <code>supabase/migrations/0001_auth_streaks.sql</code> in the SQL Editor.
-        </p>
+      {loadError && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+          <p>
+            Couldn&apos;t load your activity. If you just set up Supabase, run{" "}
+            <code>supabase/migrations/0001_auth_streaks.sql</code> (the whole file) in the SQL Editor, then reload.
+          </p>
+          <p className="mt-1 font-mono text-xs text-amber-700">
+            {loadError.code ? `${loadError.code}: ` : ""}
+            {loadError.message}
+          </p>
+        </div>
       )}
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

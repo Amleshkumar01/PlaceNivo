@@ -8,6 +8,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { Breadcrumbs, DifficultyBadge, NextStep } from "@/components/ui";
 import { CodeTabs } from "@/components/CodeTabs";
+import { getJudgeProblem } from "@/data/dsaJudge";
+import { CodeRunner } from "@/components/judge/CodeRunner";
 
 export function generateStaticParams() {
   return Object.keys(dsaSolutions).map((id) => ({ id }));
@@ -56,6 +58,7 @@ export default async function DsaSolutionPage({ params }: PageProps<"/dsa/[id]">
   const data = load(id);
   if (!data) notFound();
   const { problem, solution } = data;
+  const judge = getJudgeProblem(id);
   const path = `/dsa/${id}`;
   const samePattern = dsaProblems.filter((p) => p.pattern === problem.pattern && p.id !== problem.id);
   const otherSolved = dsaProblems.filter((p) => p.id !== problem.id && dsaSolutions[p.id]);
@@ -98,9 +101,14 @@ export default async function DsaSolutionPage({ params }: PageProps<"/dsa/[id]">
           <h1 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-brand-900 sm:text-5xl">{`${problem.name}: Solution and Approach`}</h1>
           <p className="lead mt-4 max-w-3xl">{solution.statement}</p>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+            {judge && (
+              <a href="#solve" className="btn btn-primary">
+                Solve it here <Icon name="code" className="h-4 w-4" />
+              </a>
+            )}
             {problem.url && (
-              <a href={problem.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                Try it on LeetCode first <Icon name="external" className="h-4 w-4" />
+              <a href={problem.url} target="_blank" rel="noopener noreferrer" className={judge ? "btn btn-secondary" : "btn btn-primary"}>
+                Try it on LeetCode <Icon name="external" className="h-4 w-4" />
                 <span className="sr-only"> (opens in new tab)</span>
               </a>
             )}
@@ -117,6 +125,25 @@ export default async function DsaSolutionPage({ params }: PageProps<"/dsa/[id]">
       <section className="section">
         <div className="container-page grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
           <div className="min-w-0 space-y-6">
+            {judge && (
+              <div className="card">
+                <div className="flex items-center gap-2">
+                  <span className="icon-tile h-9 w-9 bg-brand-600"><Icon name="code" className="h-4 w-4" /></span>
+                  <h2 className="h3">Solve it here</h2>
+                </div>
+                <p className="mt-2 text-sm text-slate-700">{judge.prompt}</p>
+                <dl className="mt-3 grid gap-1 text-sm text-slate-600">
+                  <div><dt className="inline font-semibold text-slate-700">Input: </dt><dd className="inline">{judge.inputFormat}</dd></div>
+                  <div><dt className="inline font-semibold text-slate-700">Output: </dt><dd className="inline">{judge.outputFormat}</dd></div>
+                </dl>
+                <p className="mt-2 text-xs text-slate-500">
+                  Write the function, run the examples, then submit. Pass every test to mark it solved and keep your streak.
+                </p>
+                <div className="mt-4">
+                  <CodeRunner problem={judge} problemName={problem.name} />
+                </div>
+              </div>
+            )}
             <div className="card">
               <h2 className="h3">Example</h2>
               <dl className="mt-3 grid gap-2 font-mono text-sm">
