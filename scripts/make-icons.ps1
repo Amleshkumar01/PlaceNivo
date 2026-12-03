@@ -1,4 +1,4 @@
-# Generates raster icons of the PlacementSaathi logo (Google Search needs PNG/ICO favicons).
+# Generates raster icons of the PlaceNivo logo (P with a teal arrow) (Google Search needs PNG/ICO favicons).
 # The drawing below matches public/logo.svg (32x32 viewBox), scaled to each size.
 # Usage: powershell -ExecutionPolicy Bypass -File scripts/make-icons.ps1
 # Output: src/app/favicon.ico (16/32/48), src/app/icon.png (192), src/app/apple-icon.png (180), public/logo.png (512)
@@ -12,45 +12,45 @@ function New-Logo([int]$size) {
   $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
   $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
   $g.Clear([System.Drawing.Color]::Transparent)
-
-  # Rounded square, rx = 9, gradient #2563eb -> #7c3aed (top-left to bottom-right)
-  $r = 9 * $s; $d = 2 * $r
-  $bg = New-Object System.Drawing.Drawing2D.GraphicsPath
-  $bg.AddArc(0, 0, $d, $d, 180, 90)
-  $bg.AddArc($size - $d, 0, $d, $d, 270, 90)
-  $bg.AddArc($size - $d, $size - $d, $d, $d, 0, 90)
-  $bg.AddArc(0, $size - $d, $d, $d, 90, 90)
-  $bg.CloseFigure()
-  $grad = New-Object System.Drawing.Drawing2D.LinearGradientBrush (New-Object System.Drawing.PointF 0, 0), (New-Object System.Drawing.PointF $size, $size), ([System.Drawing.ColorTranslator]::FromHtml("#2563eb")), ([System.Drawing.ColorTranslator]::FromHtml("#7c3aed"))
-  $g.FillPath($grad, $bg)
-
+  $C = { param($h) [System.Drawing.ColorTranslator]::FromHtml($h) }
   $P = { param($x, $y) New-Object System.Drawing.PointF ([float]($x * $s)), ([float]($y * $s)) }
 
-  # Cap top: M6.5 13 16 8.5 25.5 13 16 17.5 Z
-  $white = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::White)
-  $g.FillPolygon($white, [System.Drawing.PointF[]]@((& $P 6.5 13), (& $P 16 8.5), (& $P 25.5 13), (& $P 16 17.5)))
+  # Rounded square, rx = 8, indigo gradient
+  $r = 8 * $s; $d = 2 * $r
+  $bg = New-Object System.Drawing.Drawing2D.GraphicsPath
+  $bg.AddArc(0, 0, $d, $d, 180, 90); $bg.AddArc($size - $d, 0, $d, $d, 270, 90)
+  $bg.AddArc($size - $d, $size - $d, $d, $d, 0, 90); $bg.AddArc(0, $size - $d, $d, $d, 90, 90); $bg.CloseFigure()
+  $grad = New-Object System.Drawing.Drawing2D.LinearGradientBrush (& $P 0 0), (& $P 32 32), (& $C "#6d6af6"), (& $C "#5850ec")
+  $g.FillPath($grad, $bg)
 
-  # Cap band: M10.5 15.2 v4.3 c0 1.4 2.5 2.8 5.5 2.8 s5.5-1.4 5.5-2.8 v-4.3 L16 17.8 Z (85% white)
-  $band = New-Object System.Drawing.Drawing2D.GraphicsPath
-  $band.AddLine((& $P 10.5 15.2), (& $P 10.5 19.5))
-  $band.AddBezier((& $P 10.5 19.5), (& $P 10.5 20.9), (& $P 13 22.3), (& $P 16 22.3))
-  $band.AddBezier((& $P 16 22.3), (& $P 19 22.3), (& $P 21.5 20.9), (& $P 21.5 19.5))
-  $band.AddLine((& $P 21.5 19.5), (& $P 21.5 15.2))
-  $band.AddLine((& $P 21.5 15.2), (& $P 16 17.8))
-  $band.CloseFigure()
-  $soft = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(217, 255, 255, 255))
-  $g.FillPath($soft, $band)
+  $round = {
+    param($pen)
+    $pen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
+    $pen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
+    $pen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
+    $pen
+  }
 
-  # Tassel: M25.5 13 v5, stroke 1.6, round caps
-  $pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::White), ([float](1.6 * $s))
-  $pen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
-  $pen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
-  $g.DrawLine($pen, (& $P 25.5 13), (& $P 25.5 18))
+  # White "P": M10.5 24 V8.5 h6.5 a5.75 5.75 0 0 1 0 11.5 h-3
+  $letter = New-Object System.Drawing.Drawing2D.GraphicsPath
+  $letter.AddLine((& $P 10.5 24), (& $P 10.5 8.5))
+  $letter.AddLine((& $P 10.5 8.5), (& $P 17 8.5))
+  $letter.AddArc([float](11.25 * $s), [float](8.5 * $s), [float](11.5 * $s), [float](11.5 * $s), 270, 180)
+  $letter.AddLine((& $P 17 20), (& $P 14 20))
+  $white = & $round (New-Object System.Drawing.Pen ([System.Drawing.Color]::White), ([float](3.4 * $s)))
+  $g.DrawPath($white, $letter)
 
-  $g.Dispose(); $grad.Dispose(); $white.Dispose(); $soft.Dispose(); $pen.Dispose(); $bg.Dispose(); $band.Dispose()
+  # Gap behind the arrow (background colour), then the teal arrow
+  $gap = & $round (New-Object System.Drawing.Pen (& $C "#6260f2"), ([float](5.4 * $s)))
+  $g.DrawLine($gap, (& $P 16.2 16.8), (& $P 23.6 9.4))
+  $tealBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush (& $P 16 18), (& $P 25 8), (& $C "#14b8a6"), (& $C "#2dd4bf")
+  $teal = & $round (New-Object System.Drawing.Pen $tealBrush, ([float](2.7 * $s)))
+  $g.DrawLine($teal, (& $P 16.2 16.8), (& $P 23.6 9.4))
+  $g.DrawLines($teal, [System.Drawing.PointF[]]@((& $P 18.8 8.9), (& $P 24.1 8.9), (& $P 24.1 14.2)))
+
+  $g.Dispose(); $grad.Dispose(); $white.Dispose(); $gap.Dispose(); $teal.Dispose(); $tealBrush.Dispose(); $bg.Dispose(); $letter.Dispose()
   return $bmp
 }
-
 function Save-Png([string]$out, [int]$size) {
   $bmp = New-Logo $size
   $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Png)

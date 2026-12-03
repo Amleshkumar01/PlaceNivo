@@ -1,7 +1,7 @@
-# PlacementSaathi
+# PlaceNivo
 
-**Campus se Offer tak, Saathi ke saath** — free placement preparation website for BTech CSE students.
-Live domain: https://placementsaathi.in
+**Your Career. Your Next Level.** — free placement preparation website for BTech CSE students.
+Live domain: https://placenivo.in
 
 Stack: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4. No login, no database, no payment in v1.
 All content lives in `src/data/*.ts`, separate from page code.
@@ -40,7 +40,7 @@ npm run check:seo    # in another: titles, descriptions, H1, canonical, OG/Twitt
 ## Deploy
 
 **Vercel (recommended):** push the repo to GitHub → vercel.com → *Add New Project* → import the repo → Deploy.
-Framework is auto-detected. Then add `placementsaathi.in` under *Project → Settings → Domains*.
+Framework is auto-detected. Then add `placenivo.in` under *Project → Settings → Domains*.
 
 **Netlify:** *Add new site → Import from Git*, build command `npm run build`. Netlify's Next.js runtime is
 installed automatically. Add the custom domain under *Domain management*.
@@ -80,7 +80,7 @@ installed automatically. Add the custom domain under *Domain management*.
 
 ## Before launch
 
-- Official contact email `contact@placementsaathi.in` hai (`src/data/site.ts` me `email`).
+- Official contact email `contact@placenivo.in` hai (`src/data/site.ts` me `email`).
 - Company patterns aur package ranges ek baar current season ke official notifications se verify karo.
 
 ## Design

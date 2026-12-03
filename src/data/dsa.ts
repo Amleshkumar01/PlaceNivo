@@ -116,7 +116,7 @@ export const dsaProblems: DsaProblem[] = [
   { id: "koko-bananas", name: "Koko Eating Bananas", pattern: "Binary Search", difficulty: "Medium", companies: ["Amazon"], why: "Binary search on the answer. A new way of thinking.", url: lc("koko-eating-bananas") },
 ];
 
-export const saathiMethod: { title: string; detail: string }[] = [
+export const nivoMethod: { title: string; detail: string }[] = [
   { title: "Learn the pattern first", detail: "Read the pattern idea for 5 minutes, then solve the problems in that pattern." },
   { title: "Start with brute force", detail: "Write whatever works first, state its time complexity, then move towards the optimal solution." },
   { title: "Solve out loud", detail: "Interviews expect you to explain your thinking. Say your approach out loud while you practise." },

@@ -26,12 +26,12 @@ async function getPractice({ params }: Props) {
 export async function generateMetadata(props: Props) {
   const { topic, path } = await getPractice(props);
   const title = [
-    `${topic.name} Questions with Solutions | PlacementSaathi`,
-    `${topic.name} MCQs & Answers | PlacementSaathi`,
-    `${topic.name} Aptitude Questions with Solutions | PlacementSaathi`,
+    `${topic.name} Questions with Solutions | PlaceNivo`,
+    `${topic.name} MCQs & Answers | PlaceNivo`,
+    `${topic.name} Aptitude Questions with Solutions | PlaceNivo`,
   ].find((value) => value.length >= 50 && value.length <= 60);
   return buildMetadata({
-    title: title ?? `${topic.name} MCQs | PlacementSaathi`,
+    title: title ?? `${topic.name} MCQs | PlaceNivo`,
     description: `Practise ${topic.name.toLowerCase()} aptitude MCQs for placements. Check your answers, track your score and revise the method with simple step-by-step solutions.`,
     path,
   });
@@ -59,7 +59,7 @@ export default async function AptitudeTopicPage(props: Props) {
         isAccessibleForFree: true,
         about: { "@type": "Thing", name: topic.name },
       }} />
-      <AptitudeHero eyebrow={`PlacementSaathi / ${category.shortName}`} icon={category.icon} title="Practice Questions" intro={`${topic.name}: choose an option, check your answer and read the solution.`}>
+      <AptitudeHero eyebrow={`PlaceNivo / ${category.shortName}`} icon={category.icon} title="Practice Questions" intro={`${topic.name}: choose an option, check your answer and read the solution.`}>
         <div className="mt-5 flex flex-wrap gap-2">
           <span className="badge bg-brand-100 text-brand-800">{topic.name}</span>
           <span className="badge bg-accent-100 text-accent-800">Interactive practice</span>

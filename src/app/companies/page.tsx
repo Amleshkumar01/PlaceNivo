@@ -96,7 +96,7 @@ export default function CompaniesPage() {
             <Note>
               Package ranges on company pages are typical fresher ranges from past campus seasons. {packageNote} The final
               offer is always confirmed by the company&apos;s official letter. Company names are trademarks of their owners;
-              PlacementSaathi is not affiliated with them.
+              PlaceNivo is not affiliated with them.
             </Note>
           </div>
         </div>

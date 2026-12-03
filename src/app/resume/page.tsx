@@ -8,7 +8,7 @@ import { Icon } from "@/components/Icon";
 import { NextStep, Note, PageHero, SectionHeading, StepNumber } from "@/components/ui";
 
 export const metadata = buildMetadata({
-  title: "Free ATS Resume Builder for Freshers | PlacementSaathi",
+  title: "Free ATS Resume Builder for Freshers + Templates | PlaceNivo",
   description:
     "Free ATS-friendly resume builder for BTech freshers: fill a simple form, see a live one-page preview, check ATS tips, match job keywords and download a PDF.",
   path: "/resume",
@@ -21,7 +21,7 @@ export default function ResumePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          name: "PlacementSaathi Resume Builder",
+          name: "PlaceNivo Resume Builder",
           url: absoluteUrl("/resume"),
           applicationCategory: "BusinessApplication",
           operatingSystem: "Any (runs in the browser)",

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Page not found | PlacementSaathi" },
+  title: { absolute: "Page not found | PlaceNivo" },
   robots: { index: false, follow: true },
 };
 

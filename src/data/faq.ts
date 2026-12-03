@@ -24,9 +24,9 @@ export const faqs: FaqItem[] = [
   },
   {
     id: "guarantee",
-    question: "Does PlacementSaathi guarantee a placement or job?",
+    question: "Does PlaceNivo guarantee a placement or job?",
     answer:
-      "No. PlacementSaathi is only a preparation platform. Selection depends on your effort, the company's process and that season's hiring. Be careful of any website that claims a job guarantee.",
+      "No. PlaceNivo is only a preparation platform. Selection depends on your effort, the company's process and that season's hiring. Be careful of any website that claims a job guarantee.",
     featured: true,
   },
   {
@@ -70,7 +70,7 @@ export const faqs: FaqItem[] = [
     id: "signup",
     question: "Do I need to sign up or pay to use this site?",
     answer:
-      "No. There is no login, account or payment on PlacementSaathi. The resume checklist and Study Plan Calculator run in your browser. No data is saved or sent anywhere.",
+      "No. There is no login, account or payment on PlaceNivo. The resume checklist and Study Plan Calculator run in your browser. No data is saved or sent anywhere.",
   },
   {
     id: "package-accuracy",

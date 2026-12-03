@@ -201,6 +201,6 @@ export const nqtFaqs: FaqItem[] = [
     id: "nqt-guarantee",
     question: "Does clearing TCS NQT or using this guide guarantee a job?",
     answer:
-      "No. Clearing the test moves you to the next rounds, and the final decision depends on the interviews and TCS's hiring needs. PlacementSaathi is a free preparation resource and does not guarantee any job or placement.",
+      "No. Clearing the test moves you to the next rounds, and the final decision depends on the interviews and TCS's hiring needs. PlaceNivo is a free preparation resource and does not guarantee any job or placement.",
   },
 ];

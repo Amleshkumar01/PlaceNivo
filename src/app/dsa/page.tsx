@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { buildMetadata, absoluteUrl } from "@/lib/seo";
-import { dsaPatterns, dsaProblems, saathiMethod } from "@/data/dsa";
+import { dsaPatterns, dsaProblems, nivoMethod } from "@/data/dsa";
 import { DsaSheet } from "@/components/DsaSheet";
 import { JsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
@@ -25,7 +25,7 @@ export default function DsaPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "PlacementSaathi DSA Practice Sheet",
+          name: "PlaceNivo DSA Practice Sheet",
           description: "Pattern-wise DSA problems for campus placement preparation.",
           url: absoluteUrl("/dsa"),
           numberOfItems: dsaProblems.length,
@@ -89,9 +89,9 @@ export default function DsaPage() {
 
       <section className="section" aria-labelledby="method">
         <div className="container-page">
-          <SectionHeading id="method" eyebrow="The Saathi Method" title="The right way to practise DSA" />
+          <SectionHeading id="method" eyebrow="The PlaceNivo Method" title="The right way to practise DSA" />
           <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {saathiMethod.map((m, i) => (
+            {nivoMethod.map((m, i) => (
               <li key={m.title} className="card reveal">
                 <StepNumber n={i + 1} />
                 <h3 className="h3 mt-3">{m.title}</h3>

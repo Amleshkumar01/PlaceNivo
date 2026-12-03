@@ -10,9 +10,9 @@ import { Breadcrumbs, NextStep, SectionHeading } from "@/components/ui";
 const PATH = "/ats-resume-checker";
 
 export const metadata = buildMetadata({
-  title: "Free ATS Resume Checker for Freshers | PlacementSaathi",
+  title: "Free ATS Resume Checker for Freshers: Upload PDF | PlaceNivo",
   description:
-    "Free ATS resume checker for freshers: paste your resume to get a score and a fix list for format, sections, action verbs, results and job description keywords.",
+    "Free ATS resume checker for freshers: upload your resume PDF or paste text to get a score and a fix list for format, sections, bullets and job keywords.",
   path: PATH,
 });
 
@@ -50,7 +50,7 @@ const faqs: FaqItem[] = [
     id: "ats-pdf",
     question: "Can I check a PDF resume?",
     answer:
-      "Open your PDF, select all the text (Ctrl+A), copy it (Ctrl+C) and paste it into the checker. This is close to how ATS software reads your file. If the pasted text is jumbled or missing, the software probably sees the same problem.",
+      "Yes. Upload your resume PDF and the checker pulls out its text in your browser, the way ATS software reads the file. The PDF is never uploaded to a server. If the text comes out jumbled or empty (common with scanned or image-only PDFs), ATS software probably has the same problem.",
   },
   {
     id: "ats-real",
@@ -85,7 +85,7 @@ export default function AtsResumeCheckerPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          name: "PlacementSaathi ATS Resume Checker",
+          name: "PlaceNivo ATS Resume Checker",
           url: absoluteUrl(PATH),
           applicationCategory: "BusinessApplication",
           operatingSystem: "Any (runs in the browser)",
@@ -120,7 +120,7 @@ export default function AtsResumeCheckerPage() {
           <p className="eyebrow mt-6">ATS Resume Checker</p>
           <h1 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-brand-900 sm:text-5xl">Free ATS Resume Checker for Freshers</h1>
           <p className="lead mt-4 max-w-3xl">
-            Paste your resume and get an instant score with a clear list of what to fix: format, sections, bullet points and
+            Upload your resume PDF or paste the text to get an instant score with a clear list of what to fix: format, sections, bullet points and
             skill keywords. Add a job description to see which skills you are missing.
           </p>
         </div>
@@ -165,7 +165,7 @@ export default function AtsResumeCheckerPage() {
             <Link href="/resume#builder" className="link">
               free ATS-friendly resume builder
             </Link>
-            , then paste it back here to check. For bullet-point ideas, see the{" "}
+            , then upload the PDF here to check it. For bullet-point ideas, see the{" "}
             <Link href="/resume#formula" className="link">
               project bullet formula
             </Link>
@@ -181,7 +181,7 @@ export default function AtsResumeCheckerPage() {
             <FaqList items={faqs} />
           </div>
           <p className="mt-6 text-xs leading-relaxed text-slate-500">
-            This checker is a free guide by PlacementSaathi. It is not the scoring system of any company and does not
+            This checker is a free guide by PlaceNivo. It is not the scoring system of any company and does not
             guarantee a shortlist or job.
           </p>
         </div>

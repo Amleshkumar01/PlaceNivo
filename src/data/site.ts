@@ -1,13 +1,13 @@
 // Site-wide settings. Change the domain, email or nav links here only.
 
 export const site = {
-  name: "PlacementSaathi",
-  url: "https://placementsaathi.in",
-  tagline: "From Campus to Offer, with your Saathi",
+  name: "PlaceNivo",
+  url: "https://placenivo.in",
+  tagline: "Your Career. Your Next Level.",
   description:
-    "PlacementSaathi (placementsaathi.in) is a free placement preparation website for BTech CSE students in India: DSA practice, aptitude, resume, interview and company-wise guides. It is not a recruitment agency and charges no fees.",
+    "PlaceNivo (placenivo.in) is a free placement preparation website for BTech CSE students in India: DSA practice, aptitude, resume, interview and company-wise guides. It is not a recruitment agency and charges no fees.",
   // Official contact inbox.
-  email: "contact@placementsaathi.in",
+  email: "contact@placenivo.in",
   locale: "en_IN",
 } as const;
 
@@ -57,7 +57,7 @@ export const footerGroups: { title: string; links: NavLink[] }[] = [
     ],
   },
   {
-    title: "PlacementSaathi",
+    title: "PlaceNivo",
     links: [
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },

@@ -30,7 +30,7 @@ export default function JobsPage() {
       <PageHero
         eyebrow="Jobs & Internships"
         title="Fresher Jobs, Internships and Off-Campus Drives"
-        intro="PlacementSaathi does not post job listings. Instead, we point you to official sources where real openings are published, and show you how to apply off-campus safely."
+        intro="PlaceNivo does not post job listings. Instead, we point you to official sources where real openings are published, and show you how to apply off-campus safely."
       >
         <div className="mt-6 max-w-3xl">
           <Note tone="warn">

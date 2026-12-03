@@ -1,4 +1,4 @@
-// Jobs & Internships guide. PlacementSaathi does not post job listings in v1.
+// Jobs & Internships guide. PlaceNivo does not post job listings in v1.
 // It points students to official, verifiable sources only.
 
 export interface JobSource {

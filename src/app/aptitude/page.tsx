@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { aptitudeCategories, categoryPath } from "@/data/aptitudePractice";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,7 +7,7 @@ import { AptitudeHero } from "./_components/AptitudeHero";
 import { absoluteUrl, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Aptitude Practice Questions & Solutions | PlacementSaathi",
+  title: "Aptitude Practice Questions & Solutions | PlaceNivo",
   description:
     "Practise aptitude MCQs in arithmetic, logical reasoning, verbal ability and data interpretation. Choose a topic, check answers and learn with worked solutions.",
   path: "/aptitude",
@@ -27,7 +27,7 @@ export default function AptitudePage() {
           url: absoluteUrl(categoryPath(category.slug)),
         })),
       }} />
-      <AptitudeHero compact eyebrow="PlacementSaathi" icon="calculator" title="Aptitude Practice" intro="Choose a category and start solving questions.">
+      <AptitudeHero compact eyebrow="PlaceNivo" icon="calculator" title="Aptitude Practice" intro="Choose a category and start solving questions.">
         <div className="mt-4 flex flex-wrap gap-2">
           <span className="badge bg-brand-100 text-brand-800">4 categories</span>
           <span className="badge bg-accent-100 text-accent-800">Topic-wise MCQs</span>

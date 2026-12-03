@@ -16,9 +16,9 @@ import { SiteSearch } from "@/components/SiteSearch";
 import { HomeHeroVisual } from "@/components/HomeHeroVisual";
 
 export const metadata = buildMetadata({
-  title: "PlacementSaathi: Placement Prep for BTech CSE Students",
+  title: "PlaceNivo: Free Placement Prep for BTech CSE Students",
   description:
-    "PlacementSaathi is a free placement prep website for BTech CSE students: pattern-wise DSA sheet, aptitude with solutions, resume checklist and company guides.",
+    "PlaceNivo is a free placement prep website for BTech CSE students: pattern-wise DSA sheet, aptitude with solutions, resume checklist and company guides.",
   path: "/",
 });
 
@@ -103,7 +103,7 @@ export default function HomePage() {
           "@type": "Organization",
           "@id": `${site.url}/#organization`,
           name: site.name,
-          alternateName: ["Placement Saathi", "placementsaathi.in"],
+          alternateName: ["Place Nivo", "placenivo.in"],
           url: site.url,
           logo: absoluteUrl("/logo.png"),
           slogan: site.tagline,
@@ -117,7 +117,7 @@ export default function HomePage() {
           "@type": "WebSite",
           "@id": `${site.url}/#website`,
           name: site.name,
-          alternateName: ["Placement Saathi", "placementsaathi.in"],
+          alternateName: ["Place Nivo", "placenivo.in"],
           url: site.url,
           inLanguage: "en-IN",
           publisher: { "@id": `${site.url}/#organization` },
@@ -337,7 +337,7 @@ export default function HomePage() {
             .
           </p>
           <p className="mt-4 text-xs text-slate-500">
-            Company names are trademarks of their owners. PlacementSaathi is not affiliated with any company.
+            Company names are trademarks of their owners. PlaceNivo is not affiliated with any company.
           </p>
         </div>
       </section>
@@ -392,7 +392,7 @@ export default function HomePage() {
               ))}
             </ul>
             <Link href="/about" className="link tap mt-5 text-sm">
-              Why we built PlacementSaathi
+              Why we built PlaceNivo
             </Link>
           </div>
         </div>

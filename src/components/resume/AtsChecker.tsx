@@ -24,6 +24,7 @@ export function AtsChecker() {
   const [jd, setJd] = useState("");
   const [submitted, setSubmitted] = useState<{ text: string; jd: string } | null>(null);
   const [fileMsg, setFileMsg] = useState("");
+  const [fileBusy, setFileBusy] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
   const report = useMemo(() => (submitted ? analyseResume(submitted.text, submitted.jd) : null), [submitted]);
@@ -34,11 +35,50 @@ export function AtsChecker() {
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
-  const onFile = async (file: File | undefined) => {
+  const onFile = async (input: HTMLInputElement) => {
+    const file = input.files?.[0];
+    input.value = ""; // allow picking the same file again
     setFileMsg("");
     if (!file) return;
-    if (!/\.txt$/i.test(file.name) && file.type !== "text/plain") {
-      setFileMsg("Only .txt files can be read here. For a PDF or Word file, copy all its text and paste it below.");
+    const isPdf = /\.pdf$/i.test(file.name) || file.type === "application/pdf";
+    const isTxt = /\.txt$/i.test(file.name) || file.type === "text/plain";
+
+    if (isPdf) {
+      setFileBusy(true);
+      setFileMsg(`Reading ${file.name}…`);
+      try {
+        const { MAX_PDF_BYTES, extractPdfText } = await import("@/lib/pdfText");
+        if (file.size > MAX_PDF_BYTES) {
+          setFileMsg("That PDF is larger than 5 MB, which is unusual for a resume. Export a smaller PDF or paste the text below.");
+          return;
+        }
+        const { text: pdfText, pages } = await extractPdfText(file);
+        const words = pdfText.split(/\s+/).filter(Boolean).length;
+        if (words < 20) {
+          setFileMsg(
+            "We couldn't find readable text in this PDF. It is probably a scanned image or exported as a picture, and most ATS software can't read it either. Make a text-based PDF (for example with our resume builder) and try again.",
+          );
+          return;
+        }
+        setText(pdfText.slice(0, 20000));
+        setFileMsg(
+          `Loaded ${file.name} (${pages} page${pages > 1 ? "s" : ""}, ${words} words). Check the text below. If it looks jumbled, ATS software may read it jumbled too.${pages > 2 ? " Freshers should keep resumes to 1 page." : ""}`,
+        );
+      } catch (err) {
+        const name = (err as { name?: string })?.name;
+        setFileMsg(
+          name === "PasswordException"
+            ? "This PDF is password-protected. Remove the password, or paste the text below."
+            : "We couldn't read this PDF. It may be damaged. Try exporting it again, or paste the text below.",
+        );
+      } finally {
+        setFileBusy(false);
+      }
+      return;
+    }
+
+    if (!isTxt) {
+      setFileMsg("Only PDF and .txt files can be read here. For a Word file, save it as PDF first, or paste the text below.");
       return;
     }
     if (file.size > 200_000) {
@@ -69,12 +109,31 @@ export function AtsChecker() {
           run();
         }}
       >
-        <h2 className="h3">1. Paste your resume text</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Open your resume PDF, press <kbd className="rounded border border-slate-300 px-1">Ctrl</kbd>+
+        <h2 className="h3">1. Upload or paste your resume</h2>
+        <p className="mt-1 text-sm text-slate-500">Upload your resume PDF, or paste its text below. The PDF is read in your browser and never leaves your device.</p>
+        <label
+          className={`tap mt-3 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-brand-200 bg-brand-50/50 px-4 py-5 text-center transition hover:border-brand-300 hover:bg-brand-50 focus-within:border-brand-500 ${fileBusy ? "pointer-events-none opacity-60" : ""}`}
+        >
+          <span className="font-semibold text-brand-700">{fileBusy ? "Reading your PDF…" : "Upload resume PDF"}</span>
+          <span className="text-xs text-slate-500">PDF or .txt, up to 5 MB</span>
+          <input
+            type="file"
+            accept=".pdf,application/pdf,.txt,text/plain"
+            className="sr-only"
+            disabled={fileBusy}
+            data-testid="ats-file-input"
+            onChange={(e) => onFile(e.currentTarget)}
+          />
+        </label>
+        {fileMsg && (
+          <p className="mt-2 text-sm text-slate-600" aria-live="polite" data-testid="ats-file-msg">
+            {fileMsg}
+          </p>
+        )}
+        <p className="mt-4 text-sm text-slate-500">
+          Or paste the text: open your resume, press <kbd className="rounded border border-slate-300 px-1">Ctrl</kbd>+
           <kbd className="rounded border border-slate-300 px-1">A</kbd> then <kbd className="rounded border border-slate-300 px-1">Ctrl</kbd>+
-          <kbd className="rounded border border-slate-300 px-1">C</kbd>, and paste it here. If the text comes out jumbled, ATS software sees it jumbled
-          too.
+          <kbd className="rounded border border-slate-300 px-1">C</kbd>, and paste it here.
         </p>
         <label className="mt-3 block">
           <span className="sr-only">Resume text</span>
@@ -86,14 +145,7 @@ export function AtsChecker() {
             maxLength={20000}
           />
         </label>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>{text.trim() ? `${text.trim().split(/\s+/).length} words` : "Nothing pasted yet"}</span>
-          <label className="tap cursor-pointer font-medium text-brand-600 hover:underline">
-            Upload .txt
-            <input type="file" accept=".txt,text/plain" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
-          </label>
-        </div>
-        {fileMsg && <p className="mt-2 text-sm text-slate-600" aria-live="polite">{fileMsg}</p>}
+        <p className="mt-2 text-xs text-slate-500">{text.trim() ? `${text.trim().split(/\s+/).length} words` : "Nothing added yet"}</p>
 
         <h2 className="h3 mt-6">2. Job description (optional)</h2>
         <p className="mt-1 text-sm text-slate-500">Paste a job post to see which of its skills your resume is missing.</p>

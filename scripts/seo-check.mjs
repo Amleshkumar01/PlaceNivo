@@ -36,7 +36,7 @@ for (const route of routes) {
   const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(
     (m) => JSON.parse(m[1])["@type"],
   );
-  const expectedCanonical = route === "/" ? "https://placementsaathi.in" : `https://placementsaathi.in${route}`;
+  const expectedCanonical = route === "/" ? "https://placenivo.in" : `https://placenivo.in${route}`;
 
   const problems = [];
   if (res.status !== 200) problems.push(`status ${res.status}`);

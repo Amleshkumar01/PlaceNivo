@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
   const category = getAptitudeCategory((await params).category);
   if (!category) notFound();
   return buildMetadata({
-    title: `${category.name} Practice Questions | PlacementSaathi`,
+    title: `${category.name} Practice Questions | PlaceNivo`,
     description: `Practise ${category.name.toLowerCase()} for placements across ${category.topics.length} topics. Choose a topic, solve sample MCQs and learn from instant feedback and step-by-step solutions.`,
     path: categoryPath(category.slug),
   });
@@ -46,7 +46,7 @@ export default async function AptitudeCategoryPage({ params }: Props) {
           url: absoluteUrl(topicPath(category.slug, topic.slug)),
         })),
       }} />
-      <AptitudeHero eyebrow="PlacementSaathi / Aptitude" icon={category.icon} title={category.name} intro={category.intro}>
+      <AptitudeHero eyebrow="PlaceNivo / Aptitude" icon={category.icon} title={category.name} intro={category.intro}>
         <p className="mt-5"><span className="badge bg-brand-100 text-brand-800">{category.topics.length} Topics</span></p>
       </AptitudeHero>
       <section className="py-6 sm:py-8 lg:py-10" aria-label={`${category.name} topics`}>

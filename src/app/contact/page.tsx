@@ -5,9 +5,9 @@ import { Icon, type IconName } from "@/components/Icon";
 import { NextStep, PageHero } from "@/components/ui";
 
 export const metadata = buildMetadata({
-  title: "Contact PlacementSaathi: Feedback, Errors, Suggestions",
+  title: "Contact PlaceNivo: Feedback, Content Errors and Suggestions",
   description:
-    "Contact PlacementSaathi: email us if you spot an error, want a new topic or company added, or have feedback. We read every message and reply as soon as we can.",
+    "Contact PlaceNivo: email us if you spot an error, want a new topic or company added, or have feedback. We read every message and reply as soon as we can.",
   path: "/contact",
 });
 
@@ -22,7 +22,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Contact PlacementSaathi"
+        title="Contact PlaceNivo"
         intro="Found a mistake, have a question or a suggestion? Email us. We don't store personal data and never send messages without your permission."
       />
       <section className="section" aria-labelledby="email">

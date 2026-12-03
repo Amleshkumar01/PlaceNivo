@@ -5,9 +5,9 @@ import { Icon, type IconName } from "@/components/Icon";
 import { NextStep, PageHero, SectionHeading } from "@/components/ui";
 
 export const metadata = buildMetadata({
-  title: "About PlacementSaathi: Free Placement Prep for CSE",
+  title: "About PlaceNivo: Free Placement Prep for BTech CSE Students",
   description:
-    "What PlacementSaathi is and why we built it: free, clear and honest placement preparation for BTech CSE students. No job guarantees and no fake success stories.",
+    "What PlaceNivo is and why we built it: free, clear and honest placement preparation for BTech CSE students. No job guarantees and no fake success stories.",
   path: "/about",
 });
 
@@ -26,13 +26,13 @@ export default function AboutPage() {
           "@context": "https://schema.org",
           "@type": "AboutPage",
           url: absoluteUrl("/about"),
-          name: "About PlacementSaathi",
+          name: "About PlaceNivo",
           about: { "@id": `${site.url}/#organization` },
           mainEntity: {
             "@type": "Organization",
             "@id": `${site.url}/#organization`,
             name: site.name,
-            alternateName: ["Placement Saathi", "placementsaathi.in"],
+            alternateName: ["Place Nivo", "placenivo.in"],
             url: site.url,
             logo: absoluteUrl("/logo.png"),
             description: site.description,
@@ -42,8 +42,8 @@ export default function AboutPage() {
       />
       <PageHero
         eyebrow="About"
-        title="About PlacementSaathi"
-        intro={`${site.tagline}. PlacementSaathi is a free placement preparation website for BTech CSE students, written like a helpful senior would explain things.`}
+        title="About PlaceNivo"
+        intro={`${site.tagline} PlaceNivo is a free placement preparation website for BTech CSE students, written like a helpful senior would explain things.`}
       />
       <section className="section" aria-labelledby="problem">
         <div className="container-page grid gap-4 lg:grid-cols-2">
@@ -55,10 +55,10 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="card-soft">
-            <SectionHeading id="solution" title="What PlacementSaathi does" />
+            <SectionHeading id="solution" title="What PlaceNivo does" />
             <p className="prose-body mt-4">
               Every campus placement repeats 4 things: an aptitude test, a coding round, resume shortlisting and interviews.
-              PlacementSaathi covers these 4 in a clear order, along with a 90-day roadmap and round-by-round guides for 6
+              PlaceNivo covers these 4 in a clear order, along with a 90-day roadmap and round-by-round guides for 6
               companies.
             </p>
           </div>
@@ -85,10 +85,10 @@ export default function AboutPage() {
           <SectionHeading id="honest" title="In plain words" />
           <ul className="mt-6 space-y-3">
             {[
-              "PlacementSaathi (placementsaathi.in) is a free study website. It is not a recruitment agency or job consultancy, and it never charges students any fee.",
-              "PlacementSaathi does not guarantee any placement, job or salary. Selection depends on your effort and the company's process.",
+              "PlaceNivo (placenivo.in) is a free study website. It is not a recruitment agency or job consultancy, and it never charges students any fee.",
+              "PlaceNivo does not guarantee any placement, job or salary. Selection depends on your effort and the company's process.",
               "There is no login, account or payment. The resume checklist and calculator run in your browser.",
-              "Company names are trademarks of their owners. PlacementSaathi is not affiliated with any company.",
+              "Company names are trademarks of their owners. PlaceNivo is not affiliated with any company.",
               "Company patterns can change every season. The official notification is always final.",
             ].map((t) => (
               <li key={t} className="card flex gap-3 p-4 text-sm text-slate-700">

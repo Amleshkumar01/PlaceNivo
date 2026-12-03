@@ -15,8 +15,8 @@ const geistSans = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "PlacementSaathi - Placement Preparation for BTech CSE",
-    template: "%s | PlacementSaathi",
+    default: "PlaceNivo - Placement Preparation for BTech CSE",
+    template: "%s | PlaceNivo",
   },
   description: site.description,
   applicationName: site.name,

@@ -146,7 +146,7 @@ export const vivaSubjects: VivaSubject[] = [
       { q: "What are the 7 layers of the OSI model?", hint: "Physical, Data Link, Network, Transport, Session, Presentation, Application. Mnemonic: 'Please Do Not Throw Sausage Pizza Away'." },
       { q: "TCP vs UDP?", hint: "TCP: connection-oriented, reliable, ordered (web, email). UDP: connectionless, fast, no guarantees (video calls, gaming, DNS)." },
       { q: "Difference between an IP address and a MAC address?", hint: "IP is a logical address that can change between networks (Network layer). MAC is a hardware address (Data Link layer)." },
-      { q: "What does DNS do?", hint: "It translates a domain name (placementsaathi.in) into an IP address." },
+      { q: "What does DNS do?", hint: "It translates a domain name (placenivo.in) into an IP address." },
       { q: "What happens when you type a URL in the browser?", hint: "DNS lookup -> TCP connection (plus a TLS handshake for HTTPS) -> HTTP request -> server response -> the browser renders the page." },
     ],
   },

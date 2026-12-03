@@ -20,7 +20,7 @@ export function buildMetadata({
   path: string;
 }): Metadata {
   const url = absoluteUrl(path);
-  const imageAlt = "PlacementSaathi - Placement Preparation for BTech CSE Students";
+  const imageAlt = "PlaceNivo - Placement Preparation for BTech CSE Students";
   return {
     title: { absolute: title },
     description,

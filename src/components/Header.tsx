@@ -41,7 +41,7 @@ export function Header() {
         Skip to content
       </a>
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" onClick={close} aria-label="PlacementSaathi home" className="rounded-lg">
+        <Link href="/" onClick={close} aria-label="PlaceNivo home" className="rounded-lg">
           <Logo />
         </Link>
 

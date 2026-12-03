@@ -67,13 +67,13 @@ for (const { path, schema, category, topic } of routes) {
   assert.ok(!descriptions.has(description), `${path}: unique description`);
   titles.add(title);
   descriptions.add(description);
-  assert.ok(html.includes(`<link rel="canonical" href="https://placementsaathi.in${path}"`), `${path}: canonical`);
+  assert.ok(html.includes(`<link rel="canonical" href="https://placenivo.in${path}"`), `${path}: canonical`);
   assert.ok(html.includes(`property="og:title" content="${escape(title)}"`), `${path}: Open Graph title`);
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), `${path}: Twitter card`);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
   assert.ok(schemas.some((item) => item["@type"] === schema), `${path}: ${schema}`);
   if (path !== "/aptitude") assert.ok(schemas.some((item) => item["@type"] === "BreadcrumbList"), `${path}: breadcrumbs`);
-  assert.ok(sitemap.includes(`<loc>https://placementsaathi.in${path}</loc>`), `${path}: sitemap`);
+  assert.ok(sitemap.includes(`<loc>https://placenivo.in${path}</loc>`), `${path}: sitemap`);
   if (category) for (const item of category.topics) assert.ok(html.includes(`href="${topicPath(category.slug, item.slug)}"`), `${path}: topic link ${item.slug}`);
   if (topic) {
     assert.equal((html.match(/type="radio"/g) ?? []).length, 4, `${path}: four selectable options`);

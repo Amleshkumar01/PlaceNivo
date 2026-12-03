@@ -1,5 +1,5 @@
 {
-  "name": "placementsaathi",
+  "name": "placenivo",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "next": "16.4.3",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

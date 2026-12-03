@@ -20,7 +20,7 @@ const PATH = "/tcs-nqt-preparation";
 const H1 = "TCS NQT Preparation: Pattern, Syllabus and 30-Day Plan";
 
 export const metadata = buildMetadata({
-  title: `${H1} | PlacementSaathi`,
+  title: `${H1} | PlaceNivo`,
   description:
     "TCS NQT preparation guide for freshers: exam pattern, aptitude, reasoning and coding syllabus, a 30-day study plan, DSA topics, shortcuts and common mistakes.",
   path: PATH,
@@ -344,7 +344,7 @@ export default function TcsNqtPreparationPage() {
             <FaqList items={nqtFaqs} />
           </div>
           <p className="mt-6 text-xs leading-relaxed text-slate-500">
-            PlacementSaathi is a free preparation resource and is not affiliated with TCS. We do not guarantee any job,
+            PlaceNivo is a free preparation resource and is not affiliated with TCS. We do not guarantee any job,
             placement or result. TCS and TCS NQT are trademarks of their owner.
           </p>
         </div>

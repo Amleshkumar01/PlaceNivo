@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "PlacementSaathi - Placement Preparation for BTech CSE Students";
+export const alt = "PlaceNivo - Placement Preparation for BTech CSE Students";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,7 +37,7 @@ export default function Image() {
             PS
           </div>
           <div style={{ display: "flex", fontSize: 44, fontWeight: 700 }}>
-            Placement<span style={{ color: "#2563eb" }}>Saathi</span>
+            Place<span style={{ color: "#2563eb" }}>Nivo</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -46,7 +46,7 @@ export default function Image() {
           </div>
           <div style={{ fontSize: 32, color: "#4b5563" }}>DSA · Aptitude · Resume · Interviews · Company Guides</div>
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#6d28d9" }}>Free placement prep for BTech CSE students · placementsaathi.in</div>
+        <div style={{ display: "flex", fontSize: 28, color: "#6d28d9" }}>Free placement prep for BTech CSE students · placenivo.in</div>
       </div>
     ),
     size,
