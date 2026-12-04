@@ -5,6 +5,8 @@ import { judgeIds } from "@/data/judgeIds";
 import { aptitudeCategories, categoryPath, topicPath } from "@/data/aptitudePractice";
 import { absoluteUrl } from "@/lib/seo";
 
+const lastModified = new Date("2026-12-04");
+
 const staticRoutes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/dsa", priority: 0.9 },
@@ -29,23 +31,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes.map((r) => ({
       url: absoluteUrl(r.path),
+      lastModified,
       changeFrequency: "weekly" as const,
       priority: r.priority,
     })),
     ...companies.map((c) => ({
       url: absoluteUrl(`/companies/${c.slug}`),
+      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...[...new Set([...Object.keys(dsaSolutions), ...judgeIds])].map((id) => ({
-      url: absoluteUrl(`/dsa/${id}`),
+    ...dsaSolutions.map((d) => ({
+      url: absoluteUrl(`/dsa/${d.slug}`),
+      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    ...aptitudeCategories.flatMap((category) => [
-      { url: absoluteUrl(categoryPath(category.slug)), changeFrequency: "monthly" as const, priority: 0.8 },
-      ...category.topics.map((topic) => ({
-        url: absoluteUrl(topicPath(category.slug, topic.slug)),
+    ...judgeIds.map((id) => ({
+      url: absoluteUrl(`/dsa/${id}`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...aptitudeCategories.flatMap((c) => [
+      {
+        url: absoluteUrl(`/aptitude/${categoryPath(c.id)}`),
+        lastModified,
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+      },
+      ...c.topics.map((t) => ({
+        url: absoluteUrl(`/aptitude/${categoryPath(c.id)}/${topicPath(t.id)}`),
+        lastModified,
         changeFrequency: "monthly" as const,
         priority: 0.7,
       })),
