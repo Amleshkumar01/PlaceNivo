@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { companies } from "@/data/companies";
-import { dsaSolutions } from "@/data/dsaSolutions";
 import { judgeIds } from "@/data/judgeIds";
 import { aptitudeCategories, categoryPath, topicPath } from "@/data/aptitudePractice";
 import { absoluteUrl } from "@/lib/seo";
@@ -41,12 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...dsaSolutions.map((d) => ({
-      url: absoluteUrl(`/dsa/${d.slug}`),
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
     ...judgeIds.map((id) => ({
       url: absoluteUrl(`/dsa/${id}`),
       lastModified,
@@ -55,13 +48,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...aptitudeCategories.flatMap((c) => [
       {
-        url: absoluteUrl(`/aptitude/${categoryPath(c.id)}`),
+        url: absoluteUrl(categoryPath(c.slug)),
         lastModified,
         changeFrequency: "monthly" as const,
         priority: 0.8,
       },
       ...c.topics.map((t) => ({
-        url: absoluteUrl(`/aptitude/${categoryPath(c.id)}/${topicPath(t.id)}`),
+        url: absoluteUrl(topicPath(c.slug, t.slug)),
         lastModified,
         changeFrequency: "monthly" as const,
         priority: 0.7,
