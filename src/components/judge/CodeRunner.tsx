@@ -102,10 +102,12 @@ export function CodeRunner({ problem, problemName }: { problem: JudgeProblem; pr
 
   const busy = run.phase === "running";
 
+  const passedCount = run.results.filter((r) => r.pass).length;
+
   return (
-    <div id="solve" className="scroll-mt-24">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1" role="tablist" aria-label="Language">
+    <div id="solve" className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-xl">
+      <div className="flex items-center justify-between gap-2 border-b border-slate-800 bg-slate-900/80 px-2 sm:px-3">
+        <div className="flex" role="tablist" aria-label="Language">
           {judgeLanguages.map((l) => (
             <button
               key={l.id}
@@ -113,73 +115,96 @@ export function CodeRunner({ problem, problemName }: { problem: JudgeProblem; pr
               role="tab"
               aria-selected={lang === l.id}
               onClick={() => setLang(l.id)}
-              className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${lang === l.id ? "bg-white text-brand-700 shadow-sm" : "text-slate-600 hover:text-brand-900"}`}
+              className={`border-b-2 px-3 py-2.5 text-sm font-semibold transition sm:px-4 ${
+                lang === l.id ? "border-brand-500 text-white" : "border-transparent text-slate-400 hover:text-slate-200"
+              }`}
             >
               {l.label}
             </button>
           ))}
         </div>
-        <button type="button" onClick={resetCode} className="tap text-sm font-medium text-slate-500 hover:text-brand-700">
-          Reset code
+        <button
+          type="button"
+          onClick={resetCode}
+          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+        >
+          <Icon name="arrow" className="h-3.5 w-3.5 -scale-x-100" /> Reset
         </button>
       </div>
 
-      <div className="mt-3">
-        <CodeEditor value={code} onChange={update} ariaLabel={`${problemName} solution in ${lang}`} />
+      <CodeEditor value={code} onChange={update} language={lang} ariaLabel={`${problemName} solution in ${lang}`} />
+
+      <div className="flex flex-wrap items-center gap-2 border-t border-slate-800 bg-slate-900/80 px-3 py-2.5">
+        <button
+          type="button"
+          onClick={() => execute("run")}
+          disabled={busy}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <Icon name="code" className="h-4 w-4" /> Run
+        </button>
+        <button
+          type="button"
+          onClick={() => execute("submit")}
+          disabled={busy}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <Icon name="check" className="h-4 w-4" /> Submit
+        </button>
+        {busy && (
+          <span className="inline-flex items-center gap-2 text-sm text-slate-300" aria-live="polite">
+            <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-slate-600 border-t-brand-400" />
+            {run.label}
+          </span>
+        )}
+        <span className="ml-auto hidden text-xs text-slate-500 sm:block">Runs in a sandbox · first run takes a few seconds</span>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => execute("run")} disabled={busy} className="btn btn-secondary disabled:opacity-60">
-          <Icon name="code" className="h-4 w-4" /> Run examples
-        </button>
-        <button type="button" onClick={() => execute("submit")} disabled={busy} className="btn btn-primary disabled:opacity-60">
-          {busy ? "Running…" : "Submit"} <Icon name="arrow" className="h-4 w-4" />
-        </button>
-        {busy && <span className="text-sm text-slate-500" aria-live="polite">{run.label}</span>}
-        <span className="text-xs text-slate-400">Runs in a sandbox. First run can take a few seconds.</span>
-      </div>
-
-      {run.phase === "done" && (
-        <div className="mt-4" aria-live="polite">
-          {run.allPassed ? (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-              <p className="flex items-center gap-2 font-semibold">
-                <Icon name="check" className="h-5 w-5" /> All {run.results.length} tests passed!
-              </p>
-              {solved && <p className="mt-1">Marked as solved and added to your streak. 🔥</p>}
-              {!solved && status !== "signed-in" && (
-                <p className="mt-1">Log in to save this as solved and build your streak.</p>
-              )}
-            </div>
-          ) : (
-            <p className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-800">
-              {run.results.filter((r) => r.pass).length} / {run.results.length} tests passed. Keep going.
-            </p>
+      <div className="border-t border-slate-800 bg-slate-950">
+        <div className="flex items-center justify-between px-3 py-2">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">Console</p>
+          {run.phase === "done" && (
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${run.allPassed ? "bg-emerald-500/15 text-emerald-400" : "bg-rose-500/15 text-rose-400"}`}>
+              {passedCount} / {run.results.length} passed
+            </span>
           )}
-
-          <ul className="mt-3 space-y-2">
+        </div>
+        <div className="max-h-80 overflow-auto px-3 pb-3" aria-live="polite">
+          {run.phase === "idle" && (
+            <p className="py-6 text-center font-mono text-sm text-slate-600">Write your solution, then press Run to test it on the examples.</p>
+          )}
+          {run.phase === "done" && run.allPassed && (
+            <div className="mb-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-300">
+              <p className="flex items-center gap-2 font-semibold">
+                <Icon name="trophy" className="h-4 w-4" /> Accepted — all {run.results.length} tests passed!
+              </p>
+              {solved && <p className="mt-1 text-emerald-400/90">Marked as solved and added to your streak. 🔥</p>}
+              {!solved && status !== "signed-in" && <p className="mt-1 text-emerald-400/90">Log in to save this as solved and build your streak.</p>}
+            </div>
+          )}
+          <ul className="space-y-2">
             {run.results.map((r) => (
-              <li key={r.index} className={`rounded-xl border p-3 text-sm ${r.pass ? "border-emerald-200 bg-emerald-50/60" : "border-rose-200 bg-rose-50/60"}`}>
-                <p className="flex items-center gap-2 font-semibold text-slate-700">
-                  <Icon name={r.pass ? "check" : "close"} className={`h-4 w-4 ${r.pass ? "text-emerald-600" : "text-rose-600"}`} />
-                  Test {r.index}: {r.pass ? "Passed" : "Failed"}
+              <li key={r.index} className={`rounded-lg border p-3 font-mono text-xs ${r.pass ? "border-emerald-500/20 bg-emerald-500/5" : "border-rose-500/20 bg-rose-500/5"}`}>
+                <p className={`flex items-center gap-2 text-sm font-semibold ${r.pass ? "text-emerald-400" : "text-rose-400"}`}>
+                  <Icon name={r.pass ? "check" : "close"} className="h-4 w-4" />
+                  Test case {r.index}: {r.pass ? "Passed" : "Failed"}
                 </p>
                 {!r.pass && (
-                  <dl className="mt-2 grid gap-1 font-mono text-xs text-slate-600">
+                  <dl className="mt-2 grid gap-1.5 text-slate-400">
                     {r.input !== "(hidden)" && (
-                      <div><dt className="inline font-semibold">Input: </dt><dd className="inline whitespace-pre-wrap">{r.input.replace(/\n/g, " ⏎ ")}</dd></div>
+                      <div className="flex gap-2"><dt className="shrink-0 text-slate-500">Input</dt><dd className="whitespace-pre-wrap break-all text-slate-300">{r.input.replace(/\n/g, " ⏎ ")}</dd></div>
                     )}
                     {r.expected !== "(hidden)" && (
-                      <div><dt className="inline font-semibold">Expected: </dt><dd className="inline">{r.expected}</dd></div>
+                      <div className="flex gap-2"><dt className="shrink-0 text-slate-500">Expected</dt><dd className="whitespace-pre-wrap break-all text-emerald-300">{r.expected}</dd></div>
                     )}
-                    <div><dt className="inline font-semibold">Got: </dt><dd className="inline whitespace-pre-wrap text-rose-700">{r.got}</dd></div>
+                    <div className="flex gap-2"><dt className="shrink-0 text-slate-500">Output</dt><dd className="whitespace-pre-wrap break-all text-rose-300">{r.got}</dd></div>
                   </dl>
                 )}
               </li>
             ))}
           </ul>
         </div>
-      )}
+      </div>
     </div>
   );
 }

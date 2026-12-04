@@ -1,0 +1,52 @@
+/* Dark syntax theme for the DSA code editor (scoped to .pn-editor). */
+.pn-editor textarea.pn-editor-textarea:focus {
+  outline: none;
+}
+.pn-editor pre,
+.pn-editor textarea {
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+.pn-editor .token.comment,
+.pn-editor .token.prolog,
+.pn-editor .token.doctype,
+.pn-editor .token.cdata {
+  color: #64748b;
+  font-style: italic;
+}
+.pn-editor .token.punctuation {
+  color: #94a3b8;
+}
+.pn-editor .token.keyword,
+.pn-editor .token.boolean,
+.pn-editor .token.class-name {
+  color: #c084fc;
+}
+.pn-editor .token.operator,
+.pn-editor .token.entity,
+.pn-editor .token.url {
+  color: #f472b6;
+}
+.pn-editor .token.function,
+.pn-editor .token.method {
+  color: #60a5fa;
+}
+.pn-editor .token.string,
+.pn-editor .token.char,
+.pn-editor .token.attr-value {
+  color: #4ade80;
+}
+.pn-editor .token.number,
+.pn-editor .token.constant {
+  color: #fbbf24;
+}
+.pn-editor .token.builtin {
+  color: #2dd4bf;
+}
+.pn-editor .token.property,
+.pn-editor .token.tag,
+.pn-editor .token.symbol {
+  color: #38bdf8;
+}

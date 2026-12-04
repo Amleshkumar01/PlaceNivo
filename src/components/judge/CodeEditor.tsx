@@ -1,46 +1,55 @@
 "use client";
 
-import { useRef, type KeyboardEvent } from "react";
+import Editor from "react-simple-code-editor";
+import { highlight, languages } from "prismjs/components/prism-core";
+import "prismjs/components/prism-clike";
+import "prismjs/components/prism-c";
+import "prismjs/components/prism-cpp";
+import "prismjs/components/prism-python";
+import "prismjs/components/prism-java";
+import "./editor-theme.css";
+import type { JudgeLang } from "@/data/dsaJudge";
 
-/** Lightweight code editor: a monospace textarea with tab-to-indent and line numbers. No heavy deps. */
-export function CodeEditor({ value, onChange, ariaLabel }: { value: string; onChange: (v: string) => void; ariaLabel: string }) {
-  const ref = useRef<HTMLTextAreaElement>(null);
-  const lineCount = value.split("\n").length;
+const grammar: Record<JudgeLang, { lang: string; grammar: unknown }> = {
+  python: { lang: "python", grammar: languages.python },
+  java: { lang: "java", grammar: languages.java },
+  cpp: { lang: "cpp", grammar: languages.cpp },
+};
 
-  const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    const el = e.currentTarget;
-    if (e.key === "Tab") {
-      e.preventDefault();
-      const { selectionStart: s, selectionEnd: end } = el;
-      const next = value.slice(0, s) + "    " + value.slice(end);
-      onChange(next);
-      requestAnimationFrame(() => el.setSelectionRange(s + 4, s + 4));
-    }
-  };
-
-  const syncScroll = () => {
-    const nums = ref.current?.previousElementSibling as HTMLElement | null;
-    if (nums && ref.current) nums.scrollTop = ref.current.scrollTop;
-  };
+/** Syntax-highlighted code editor (dark theme) with tab-to-indent and line numbers. */
+export function CodeEditor({
+  value,
+  onChange,
+  language,
+  ariaLabel,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  language: JudgeLang;
+  ariaLabel: string;
+}) {
+  const g = grammar[language];
+  const lineCount = Math.max(value.split("\n").length, 1);
 
   return (
-    <div className="relative flex max-h-[28rem] min-h-[18rem] overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono text-sm">
-      <div aria-hidden="true" className="select-none overflow-hidden py-3 pr-2 pl-3 text-right text-slate-600">
+    <div className="pn-editor flex max-h-[30rem] min-h-[20rem] overflow-auto rounded-xl border border-slate-700 bg-[#0f172a] text-[13px]">
+      <div aria-hidden="true" className="select-none py-4 pr-3 pl-4 text-right font-mono leading-[1.5rem] text-slate-600">
         {Array.from({ length: lineCount }, (_, i) => (
-          <div key={i} className="leading-6">{i + 1}</div>
+          <div key={i}>{i + 1}</div>
         ))}
       </div>
-      <textarea
-        ref={ref}
+      <Editor
         value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onKeyDown={onKeyDown}
-        onScroll={syncScroll}
-        spellCheck={false}
-        autoCapitalize="off"
-        autoCorrect="off"
+        onValueChange={onChange}
+        highlight={(code) => highlight(code, g.grammar as never, g.lang)}
+        padding={16}
+        tabSize={4}
+        insertSpaces
+        textareaId="pn-code-input"
+        textareaClassName="pn-editor-textarea"
         aria-label={ariaLabel}
-        className="flex-1 resize-none overflow-auto bg-transparent py-3 pr-3 leading-6 text-slate-100 outline-none"
+        className="min-w-full flex-1 font-mono leading-[1.5rem] text-slate-100 outline-none"
+        style={{ fontFamily: "var(--font-geist-mono, ui-monospace, SFMono-Regular, Menlo, monospace)" }}
       />
     </div>
   );

@@ -12,10 +12,13 @@
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "@types/prismjs": "^1.26.6",
     "next": "16.4.3",
     "pdfjs-dist": "^6.5.438",
+    "prismjs": "^1.30.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "react-simple-code-editor": "^0.14.1",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
