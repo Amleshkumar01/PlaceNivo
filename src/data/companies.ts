@@ -154,7 +154,7 @@ export const companies: Company[] = [
     ],
     focus: {
       dsaPatterns: ["Arrays", "Strings", "Two Pointers", "Sliding Window", "Binary Search"],
-      aptitude: ["Percentages", "Profit and Loss", "Time and Work", "Coding-Decoding", "Sentence Correction", "Essay Writing"],
+      aptitude: ["Percentages", "Profit and Loss", "Time and Work", "Coding-Decoding", "Sentence Completion", "Essay Writing"],
       coreCS: ["OOPs", "DBMS basics", "One coding language, well"],
     },
     tips: [
@@ -193,7 +193,7 @@ export const companies: Company[] = [
     ],
     focus: {
       dsaPatterns: ["Arrays", "Strings", "Hashing", "Stack"],
-      aptitude: ["Abstract Reasoning", "Critical Reasoning", "Reading Comprehension", "Sentence Correction", "Percentages"],
+      aptitude: ["Abstract Reasoning", "Critical Reasoning", "Reading Comprehension", "Sentence Completion", "Percentages"],
       coreCS: ["Networking basics", "Cloud fundamentals", "OOPs", "DBMS basics"],
     },
     tips: [
@@ -274,7 +274,7 @@ export const companies: Company[] = [
     ],
     focus: {
       dsaPatterns: ["Arrays", "Strings", "Hashing", "Stack", "Linked List"],
-      aptitude: ["Percentages", "Ratio and Proportion", "Time and Work", "Seating Arrangement", "Reading Comprehension", "Sentence Correction"],
+      aptitude: ["Percentages", "Ratio and Proportion", "Time and Work", "Seating Arrangement", "Reading Comprehension", "Sentence Completion"],
       coreCS: ["Core Java or Python fundamentals", "ANSI SQL: joins, subqueries, GROUP BY", "OOPs", "HTML, CSS and JavaScript basics", "Cloud basics (IaaS, PaaS, SaaS)"],
     },
     extra: {

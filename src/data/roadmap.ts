@@ -41,7 +41,7 @@ export const roadmapPhases: RoadmapPhase[] = [
       { label: "Week 5 (Day 31-37)", dsa: "Two Pointers: Move Zeroes, Container With Most Water, 3Sum.", aptitude: "Full timed mocks #1 and #2. Make a weak-topics list.", coreCS: "OS: process vs thread, scheduling." },
       { label: "Week 6 (Day 38-44)", dsa: "Sliding Window + Stack: Longest Substring, Valid Parentheses, Daily Temperatures.", aptitude: "One puzzle and seating set a day. 2 mocks.", coreCS: "OS: deadlock, paging, virtual memory.", other: "Clean up projects on GitHub with a README." },
       { label: "Week 7 (Day 45-51)", dsa: "Linked List: reverse, cycle, merge, middle.", aptitude: "Previous-pattern sets of target companies. 2 mocks.", coreCS: "CN: OSI, TCP vs UDP, DNS.", other: "Final resume: 8+ on the 10-point checklist." },
-      { label: "Week 8 (Day 52-60)", dsa: "Start Trees: depth, invert, level order.", aptitude: "Extra time on verbal: RC and sentence correction. 2 mocks.", coreCS: "Revision: OOPs + DBMS viva questions.", other: "Practise explaining each project in a 2-minute structure, out loud." },
+      { label: "Week 8 (Day 52-60)", dsa: "Start Trees: depth, invert, level order.", aptitude: "Extra time on verbal: RC and sentence completion. 2 mocks.", coreCS: "Revision: OOPs + DBMS viva questions.", other: "Practise explaining each project in a 2-minute structure, out loud." },
     ],
   },
   {

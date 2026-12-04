@@ -174,7 +174,13 @@ export default async function DsaSolutionPage({ params }: PageProps<"/dsa/[id]">
             <div className="min-w-0">
               <h2 className="h3">Code</h2>
               <div className="mt-3">
-                <CodeTabs tabs={[{ label: "Python", code: solution.python }, { label: "Java", code: solution.java }]} />
+                <CodeTabs
+                  tabs={[
+                    { label: "Python", code: solution.python },
+                    { label: "Java", code: solution.java },
+                    ...(solution.cpp ? [{ label: "C++", code: solution.cpp }] : []),
+                  ]}
+                />
               </div>
             </div>
 
