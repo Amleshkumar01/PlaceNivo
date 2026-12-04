@@ -11,7 +11,9 @@ export function AuthCard({ title, subtitle, children, footer }: { title: string;
           <p className="mt-2 text-sm text-slate-600">{subtitle}</p>
           {!supabaseConfigured && (
             <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-              Login is not configured yet. Add the Supabase keys to <code>.env.local</code> and restart the dev server.
+              Login isn&apos;t available yet. The <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
+              <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> environment variables are missing from this deployment.
+              Add them (in Vercel for the live site, or <code>.env.local</code> locally), then redeploy or restart.
             </p>
           )}
           <div className="mt-6">{children}</div>
