@@ -1,106 +1,107 @@
 # PlaceNivo
 
-**Your Career. Your Next Level.** — free placement preparation website for BTech CSE students.
-Live domain: https://placenivo.in
+> **Your Career. Your Next Level.**
+>
+> Free placement preparation for BTech CSE students — DSA, Aptitude, Resume, Interview, and Company Guides.
 
-Stack: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4. No login, no database, no payment in v1.
-All content lives in `src/data/*.ts`, separate from page code.
+🌐 **Live site:** [https://placenivo.in](https://placenivo.in)
 
-## Pages
+[![Live Site](https://img.shields.io/website?url=https%3A%2F%2Fplacenivo.in&label=Live%20Site&up_message=online&down_message=offline)](https://placenivo.in)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)](https://placenivo.in)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![GitHub Stars](https://img.shields.io/github/stars/Amleshkumar01/PlaceNivo?style=flat-square)](https://github.com/Amleshkumar01/PlaceNivo/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/Amleshkumar01/PlaceNivo?style=flat-square)](https://github.com/Amleshkumar01/PlaceNivo/network/members)
+[![Last Commit](https://img.shields.io/github/last-commit/Amleshkumar01/PlaceNivo?style=flat-square)](https://github.com/Amleshkumar01/PlaceNivo/commits/main)
+[![Open Issues](https://img.shields.io/github/issues/Amleshkumar01/PlaceNivo?style=flat-square)](https://github.com/Amleshkumar01/PlaceNivo/issues)
+[![License: MIT](https://img.shields.io/github/license/Amleshkumar01/PlaceNivo?style=flat-square)](LICENSE)
 
-| URL | Page |
-| --- | --- |
-| `/` | Home: hero, 4 tracks, 3-step start, roadmap preview, companies, study-plan calculator, FAQ preview |
-| `/dsa` | DSA sheet: search, pattern / difficulty / company filter, live count, empty state |
-| `/aptitude` | Quant / Logical / Verbal tabs: weightage, shortcuts, solved questions |
-| `/resume` | 10-point ATS checklist with live score, bullet formula, mistakes, section order |
-| `/mock-interview` | HR frameworks, OOPs / DBMS / OS / CN viva, project deep-dive, self-practice |
-| `/companies` | Company index |
-| `/companies/[slug]` | `tcs`, `infosys`, `wipro`, `accenture`, `capgemini`, `amazon` |
-| `/roadmap` | 90-day plan, weekly targets, daily routine |
-| `/jobs` | Official career portals, off-campus plan, fake-offer warning signs (no job listings) |
-| `/faq`, `/about`, `/contact` | FAQ (FAQPage JSON-LD), About, Contact |
-| `/sitemap.xml`, `/robots.txt` | Generated from `src/app/sitemap.ts` and `src/app/robots.ts` |
+## About
 
-## Run locally
+**PlaceNivo** is a free placement preparation website for BTech CSE students. It brings everything needed for campus placements into one place — Data Structures & Algorithms, aptitude, resume building, interview preparation, and company-specific guides — so students can prepare in a structured way instead of jumping between scattered resources.
+
+The site is built with Next.js and TypeScript, and it is deployed on Vercel at [placenivo.in](https://placenivo.in).
+
+## Features
+
+- **DSA Sheet** — 43 problems across 11 patterns, with search and filters by pattern, difficulty, and company, plus an in-browser code editor. [placenivo.in/dsa](https://placenivo.in/dsa)
+- **Aptitude** — 34 topics across Quant, Logical, and Verbal sections, with weightage, shortcuts, and solved practice questions. [placenivo.in/aptitude](https://placenivo.in/aptitude)
+- **Resume Builder + ATS Checker** — Build a resume and check it against a 10-point ATS checklist with a live score, a bullet-point formula, and common mistakes to avoid. [placenivo.in/resume](https://placenivo.in/resume)
+- **Interview Prep + Mock Interview** — HR frameworks, OOPs / DBMS / OS / CN viva questions, project deep-dives, and self-practice. [placenivo.in/mock-interview](https://placenivo.in/mock-interview)
+- **Company Guides** — Placement process, rounds, and preparation guides for TCS, Infosys, Wipro, Accenture, Capgemini, Cognizant, and Amazon. [placenivo.in/companies](https://placenivo.in/companies)
+- **90-Day Roadmap + Study Plan Calculator** — A week-by-week 90-day plan with daily targets, plus a calculator that builds a study plan around the time you have. [placenivo.in/roadmap](https://placenivo.in/roadmap)
+- **Dashboard with Streaks** — Track your preparation progress and keep your practice streak going.
+- **Jobs** — Links to official career portals, an off-campus plan, and fake-offer warning signs. [placenivo.in/jobs](https://placenivo.in/jobs)
+
+## Tech Stack
+
+| Technology | Version | Purpose |
+| --- | --- | --- |
+| [Next.js](https://nextjs.org) | 16 | App Router framework |
+| [React](https://react.dev) | 19 | UI |
+| [TypeScript](https://www.typescriptlang.org) | 5 | Type-safe code |
+| [Tailwind CSS](https://tailwindcss.com) | 4 | Styling |
+| [Supabase](https://supabase.com) | 2 | Authentication and synced progress / streaks |
+| [Vercel](https://vercel.com) | — | Hosting and deployment |
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org) 18 or later
+- npm (comes with Node.js)
+
+### Run locally
 
 ```bash
+git clone https://github.com/Amleshkumar01/PlaceNivo.git
+cd PlaceNivo
 npm install
-npm run dev          # http://localhost:3000
+npm run dev
 ```
 
-Production check:
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Production build
 
 ```bash
 npm run build
-npm start            # in one terminal
-npm run check:seo    # in another: titles, descriptions, H1, canonical, OG/Twitter, JSON-LD, 404
+npm start
 ```
 
-## Deploy
+## Project Structure
 
-**Vercel (recommended):** push the repo to GitHub → vercel.com → *Add New Project* → import the repo → Deploy.
-Framework is auto-detected. Then add `placenivo.in` under *Project → Settings → Domains*.
-
-**Netlify:** *Add new site → Import from Git*, build command `npm run build`. Netlify's Next.js runtime is
-installed automatically. Add the custom domain under *Domain management*.
-
-## Content kaise add karein (sirf data files edit karo)
-
-**Naya DSA problem** — `src/data/dsa.ts` me `dsaProblems` array me ek object add karo:
-
-```ts
-{ id: "jump-game", name: "Jump Game", pattern: "Dynamic Programming", difficulty: "Medium",
-  companies: ["Amazon"], why: "Greedy vs DP - dono soch.", url: lc("jump-game") },
+```text
+PlaceNivo/
+├── src/
+│   ├── app/        # Next.js App Router pages and routes
+│   └── data/       # All site content as TypeScript files (dsa.ts, aptitude.ts, ...)
+├── public/         # Static assets
+├── scripts/        # SEO check script (npm run check:seo)
+├── supabase/       # Supabase configuration
+├── next.config.ts
+└── package.json
 ```
 
-`id` unique ho. `pattern`, `difficulty` aur `companies` ki allowed values TypeScript batayega.
+All site content lives in `src/data/*.ts`, separate from the page code — to add a problem, topic, or guide, edit the relevant data file.
 
-**Naya aptitude solved question** — `src/data/aptitude.ts` me sahi section (`quant` / `logical` / `verbal`) ke
-`solved` array me `{ id, topic, question, options, steps, answer }` add karo. Naya topic `topics` array me
-`{ name, weightage: "High" | "Medium" | "Low", shortcut }` ke saath.
+## Contributing
 
-**Nayi company** — `src/data/companies.ts`:
-1. `CompanyTag` type me naam jodo (jaise `"HCLTech"`).
-2. `companies` array me ek object copy karke edit karo. `slug` lowercase rakho — URL `/companies/<slug>` ban jayega,
-   sitemap aur DSA company filter apne aap update ho jayenge.
-3. `src/components/DsaSheet.tsx` me `companyTags` list me naam jodo, aur chaho to `src/data/site.ts` ke footer me link.
-4. Package range hamesha "lagbhag" ke saath, approximate rakho.
+Contributions are welcome! To contribute:
 
-**FAQ** — `src/data/faq.ts`. Home par sirf `featured: true` wale 4 dikhte hain.
+1. Fork the repository.
+2. Create a branch for your change.
+3. Make your change (for new content, edit the relevant file in `src/data/` and follow the existing format).
+4. Open a pull request with a short description of what you changed and why.
 
-**Roadmap, resume checklist, interview questions, calculator split** — `roadmap.ts`, `resume.ts`,
-`interview.ts`, `studyPlan.ts`.
+Found a mistake in a problem, question, or guide? Please open an [issue](https://github.com/Amleshkumar01/PlaceNivo/issues) — corrections are just as valuable as new content.
 
-## Content rules (mat todna)
+## License
 
-- Koi placement / job / salary guarantee nahi.
-- Koi fake testimonial, success story, student naam ya offer nahi.
-- Package figures sirf approximate ranges, "approximate, for awareness only" label ke saath.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
-## Before launch
+---
 
-- Official contact email `contact@placenivo.in` hai (`src/data/site.ts` me `email`).
-- Company patterns aur package ranges ek baar current season ke official notifications se verify karo.
-
-## Design
-
-Light Premium Hybrid: Minimalism (white, clean type) + Bento grid (home toolkit cards) + Glassmorphism (hero cards, search).
-Tokens live in `src/app/globals.css` (`brand` = blue, `accent` = violet). Icons are inline SVG in `src/components/Icon.tsx`.
-
-**Hero photo:** the original is `src/image/hero-boy.png`. The site uses `src/image/hero-boy-cutout.png`, a transparent-background
-copy. If you replace the photo, regenerate the cutout:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/make-cutout.ps1
-```
-vivek kumar
-
-## Login and practice streak (Supabase)
-
-1. Copy `.env.example` to `.env.local` and fill in the Project URL and Publishable key.
-2. Run `supabase/migrations/0001_auth_streaks.sql` once in Supabase → SQL Editor.
-3. Supabase → Authentication → URL Configuration: set Site URL to `https://placenivo.in` and add
-   `http://localhost:3000/**` and `https://placenivo.in/**` to Redirect URLs.
-4. Optional: enable Google and GitHub under Authentication → Sign In / Providers.
-5. Add the same two env vars in Vercel → Project → Settings → Environment Variables.
+**Live:** [placenivo.in](https://placenivo.in) · ⭐ If PlaceNivo helps you prepare, consider starring the repo so other students can find it.
